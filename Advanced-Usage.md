@@ -22,7 +22,7 @@ Sessions
 
 You can run multiple instances of the application given that they have different session names.
 
-![Different Sessions Running in Parallel](./attachment/copyq-sessions_2013-07-07-112153.png)
+![Different Sessions Running in Parallel](https://sourceforge.net/p/copyq/wiki/Advanced%20Usage/attachment/copyq-sessions_2013-07-07-112153.png)
 
 To start new instance with `test1` name, run:
 
@@ -43,7 +43,7 @@ Writing Raw Data
 
 Application allows you to save any kind of data using *drag and drop* or scripting interface.
 
-![Added Image Using Command Line Interface](./attachment/copyq-image-script_2013-07-07-114319.png)
+![Added Image Using Command Line Interface](https://sourceforge.net/p/copyq/wiki/Advanced%20Usage/attachment/copyq-image-script_2013-07-07-114319.png)
 
 To add an image to `Images` tab you can run:
 

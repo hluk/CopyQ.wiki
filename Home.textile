@@ -1,1 +1,7 @@
-!http://github.com/hluk/CopyQ/raw/master/screenshot.png!
+CopyQ is advanced *clipboard manager* with searchable and editable history with support for image formats, command line control and more.
+
+[[Basic Usage]] contains basic *usage and examples*.
+
+[[Advanced Usage]] has more information about tabs, sessions and data types.
+
+[[Scripting]] describes how to use scripting interface of the application.

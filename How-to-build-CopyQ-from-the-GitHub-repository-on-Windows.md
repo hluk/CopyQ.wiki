@@ -1,4 +1,6 @@
-based on Windows XP PRO SP3 x86
+# Hints: 
+* **The official Build of CopyQ is done with QT 4.8**
+* This manual is base on Windows XP PRO SP3 x86
 
 # Download and install QT 5.2.0
 * [Qt 5.2.0 for Windows 32-bit (MinGW 4.8, OpenGL, 689 MB)](http://download.qt-project.org/official_releases/qt/5.2/5.2.0/qt-windows-opensource-5.2.0-mingw48_opengl-x86-offline.exe)
@@ -20,29 +22,6 @@ C:\Qt\Qt5.2.0\Tools\mingw48_32\bin;C:\Qt\Qt5.2.0\Tools\mingw48_32\lib;C:\Qt\Qt5.
 
 That's it!
 ***
-
-If you get this error during the build:
-```
-C:\temp\CopyQ\src\platform\win\winplatform.cpp: In member function 'virtual PlatformWindowPtr WinPlatform::getWindow(WId)':
-C:\temp\CopyQ\src\platform\win\winplatform.cpp:97:42: error: invalid static_cast from type 'WId {aka unsigned int}' to type 'HWND'
-     HWND window = static_cast<HWND>(winId);
-                                          ^
-src\CMakeFiles\copyq.dir\build.make:1407: recipe for target 'src/CMakeFiles/copyq.dir/platform/win/winplatform.cpp.obj' failed
-mingw32-make[2]: *** [src/CMakeFiles/copyq.dir/platform/win/winplatform.cpp.obj] Error 1
-CMakeFiles\Makefile2:81: recipe for target 'src/CMakeFiles/copyq.dir/all' failed
-mingw32-make[1]: *** [src/CMakeFiles/copyq.dir/all] Error 2
-makefile:115: recipe for target 'all' failed
-mingw32-make: *** [all] Error 2
-```
-change the line:
-```
-HWND window = static_cast<HWND>(winId);
-```
-to this line and start again ```mingw32-make```:
-```
-HWND window = (HWND) winId;
-```
-[Thread on SO](http://stackoverflow.com/questions/14048565/get-hwnd-on-windows-with-qt5-from-wid)
 
 # Dependencies
 If you would like to use the CopyQ build on another Windows without QT installation you have to copy some files from QT into the CopyQ directory:
@@ -101,3 +80,29 @@ My CopyQ directory looks like this:
         solarized-light.ini
         wine.ini
 ```
+
+# Obsolete
+
+## Fixed with commit 048cb15e765b6b016fbc65ad0dc3ad45e4eb2ae4
+If you get this error during the build:
+```
+C:\temp\CopyQ\src\platform\win\winplatform.cpp: In member function 'virtual PlatformWindowPtr WinPlatform::getWindow(WId)':
+C:\temp\CopyQ\src\platform\win\winplatform.cpp:97:42: error: invalid static_cast from type 'WId {aka unsigned int}' to type 'HWND'
+     HWND window = static_cast<HWND>(winId);
+                                          ^
+src\CMakeFiles\copyq.dir\build.make:1407: recipe for target 'src/CMakeFiles/copyq.dir/platform/win/winplatform.cpp.obj' failed
+mingw32-make[2]: *** [src/CMakeFiles/copyq.dir/platform/win/winplatform.cpp.obj] Error 1
+CMakeFiles\Makefile2:81: recipe for target 'src/CMakeFiles/copyq.dir/all' failed
+mingw32-make[1]: *** [src/CMakeFiles/copyq.dir/all] Error 2
+makefile:115: recipe for target 'all' failed
+mingw32-make: *** [all] Error 2
+```
+change the line:
+```
+HWND window = static_cast<HWND>(winId);
+```
+to this line and start again ```mingw32-make```:
+```
+HWND window = (HWND) winId;
+```
+[Thread on SO](http://stackoverflow.com/questions/14048565/get-hwnd-on-windows-with-qt5-from-wid)

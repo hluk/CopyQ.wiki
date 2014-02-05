@@ -21,7 +21,6 @@ C:\Qt\Qt5.2.0\Tools\mingw48_32\bin;C:\Qt\Qt5.2.0\Tools\mingw48_32\lib;C:\Qt\Qt5.
 1. build CopyQ in the **build** directory: ```mingw32-make```
 
 That's it!
-***
 
 # Dependencies
 If you would like to use the CopyQ build on another Windows without QT installation you have to copy some files from QT into the CopyQ directory:
@@ -83,7 +82,7 @@ My CopyQ directory looks like this:
 
 # Obsolete
 
-## Fixed with commit 048cb15e765b6b016fbc65ad0dc3ad45e4eb2ae4
+### Fixed with commit 048cb15e765b6b016fbc65ad0dc3ad45e4eb2ae4
 If you get this error during the build:
 ```
 C:\temp\CopyQ\src\platform\win\winplatform.cpp: In member function 'virtual PlatformWindowPtr WinPlatform::getWindow(WId)':

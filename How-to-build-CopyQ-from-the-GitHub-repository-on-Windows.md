@@ -1,6 +1,6 @@
 # Hints: 
 * **The official Build of CopyQ is done with QT 4.8**
-* This manual is base on Windows XP PRO SP3 x86
+* This manual is based on Windows XP PRO SP3 x86
 
 # Download and install QT 5.2.0
 * [Qt 5.2.0 for Windows 32-bit (MinGW 4.8, OpenGL, 689 MB)](http://download.qt-project.org/official_releases/qt/5.2/5.2.0/qt-windows-opensource-5.2.0-mingw48_opengl-x86-offline.exe)
@@ -11,13 +11,13 @@ C:\Qt\Qt5.2.0\Tools\mingw48_32\bin;C:\Qt\Qt5.2.0\Tools\mingw48_32\lib;C:\Qt\Qt5.
 
 # Download and install CMake 2.8.12.2
 * [CMake 2.8.12.2 Windows (Win32 Installer)](http://www.cmake.org/files/v2.8/cmake-2.8.12.2-win32-x86.exe)
-* Select the option **Add CMake to the system PATH for all users** during the installation
+* Select the option ```Add CMake to the system PATH for all users``` during the installation
 
 # Build CopyQ
 1. clone the repository: ```git clone https://github.com/hluk/CopyQ.git```
 1. change into the local copy of the repository: ```cd CopyQ```
 1. create a new folder e.g. **build** and change into this directory: ```mkdir build && cd build```
-1. generate the MinGW Makefiles in the **build** directory: ```cmake -DWITH_QT5=TRUE -G "MinGW Makefiles" ..```.
+1. generate the MinGW Makefiles in the **build** directory: ```cmake -DWITH_QT5=TRUE -G "MinGW Makefiles" ..```
     
     If you want to build with tests (https://github.com/hluk/CopyQ/wiki/Running-Tests) and debug use: ```cmake -DWITH_QT5=TRUE -DCMAKE_BUILD_TYPE=Debug -DWITH_TESTS=TRUE -G "MinGW Makefiles" ..```
 

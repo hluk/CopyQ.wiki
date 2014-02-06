@@ -85,7 +85,7 @@ My CopyQ directory looks like this:
 
 # Obsolete
 
-### Fixed with commit 048cb15e765b6b016fbc65ad0dc3ad45e4eb2ae4
+### Fixed with commit https://github.com/hluk/CopyQ/commit/048cb15e765b6b016fbc65ad0dc3ad45e4eb2ae4
 If you get this error during the build:
 ```
 C:\temp\CopyQ\src\platform\win\winplatform.cpp: In member function 'virtual PlatformWindowPtr WinPlatform::getWindow(WId)':

@@ -17,7 +17,10 @@ C:\Qt\Qt5.2.0\Tools\mingw48_32\bin;C:\Qt\Qt5.2.0\Tools\mingw48_32\lib;C:\Qt\Qt5.
 1. clone the repository: ```git clone https://github.com/hluk/CopyQ.git```
 1. change into the local copy of the repository: ```cd CopyQ```
 1. create a new folder e.g. **build** and change into this directory: ```mkdir build && cd build```
-1. generate the MinGW Makefiles in the **build** directory: ```cmake -DWITH_QT5=TRUE -G "MinGW Makefiles" ..```
+1. generate the MinGW Makefiles in the **build** directory: ```cmake -DWITH_QT5=TRUE -G "MinGW Makefiles" ..```.
+    
+    If you want to build with tests (https://github.com/hluk/CopyQ/wiki/Running-Tests) and debug use: ```cmake -DWITH_QT5=TRUE -DCMAKE_BUILD_TYPE=Debug -DWITH_TESTS=TRUE -G "MinGW Makefiles" ..```
+
 1. build CopyQ in the **build** directory: ```mingw32-make```
 
 That's it!

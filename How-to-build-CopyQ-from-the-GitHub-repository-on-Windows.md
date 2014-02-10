@@ -1,6 +1,8 @@
 # Hints: 
 * **The official Build of CopyQ is done with QT 4.8**
 * This manual is based on Windows XP PRO SP3 x86
+* If want to see console logs you have to redirect stdout and stderr with appending ```1> logfile 2>&1```
+e.g. ```copyq.exe 1> server.log 2>&1```
 
 # Download and install QT 5.2.0
 * [Qt 5.2.0 for Windows 32-bit (MinGW 4.8, OpenGL, 689 MB)](http://download.qt-project.org/official_releases/qt/5.2/5.2.0/qt-windows-opensource-5.2.0-mingw48_opengl-x86-offline.exe)

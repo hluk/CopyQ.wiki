@@ -40,6 +40,13 @@ Example Commands with Scripting
 --------------------------------
 Hint: With CopyQ 2.0.2 the syntax will be a bit easier see [#156](https://github.com/hluk/CopyQ/issues/156)
 
-* https://gist.github.com/m4r71n/6fd7452cba0151436639
-* https://gist.github.com/m4r71n/b988322cece3dfb483ee
-* https://gist.github.com/m4r71n/d93fe7fdca3f72e64a52
+* UPPERCASE/lowercase    
+https://gist.github.com/m4r71n/6726a03d89fb23aee8c8    
+https://gist.github.com/m4r71n/2ab66d6592e36d767236
+
+* Date conversion    
+https://gist.github.com/m4r71n/6fd7452cba0151436639    
+https://gist.github.com/m4r71n/b988322cece3dfb483ee
+
+* Strip whitespaces and linebreaks    
+https://gist.github.com/m4r71n/d93fe7fdca3f72e64a52

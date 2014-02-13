@@ -1,9 +1,9 @@
-## TOC
+# TOC
 
 * [How to preserve the order of copied items on copy or pasting multiple items](#1)
 * [How does pasting single/multiple items internally work](#2)
 
-## Questions and answers
+# Questions and answers
 
 ### <a name="1">How to preserve the order of copied items on copy or pasting multiple items</a>
 1. reverse order of selected items with `Ctrl+Shift+R` and copy them or

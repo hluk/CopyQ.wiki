@@ -1,7 +1,7 @@
 ## TOC
 
 * [How to preserve the order of copied items on copy or pasting multiple items](#1)
-* [Pasting single/multiple items](#2)
+* [How does pasting single/multiple items internally work](#2)
 
 ## Questions and answers
 
@@ -11,7 +11,7 @@
 
 see issue [#165](https://github.com/hluk/CopyQ/issues/165#issuecomment-34745058)
 
-### <a name="2">Pasting single/multiple items</a>
+### <a name="2">How does pasting single/multiple items internally work</a>
 `Return` key copies the whole item (with all formats) to the clipboard and -- if the "Paste to current window" option is enabled -- it sends `Shift+Insert` to previous window. So the target application decides what format to paste on `Shift+Insert`.
 
 If you select more items and press `Return`, just the concatenated text of selected items is put into clipboard. Thought it could do more in future, like join HTML, images or other formats.

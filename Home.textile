@@ -6,10 +6,12 @@ CopyQ is advanced *clipboard manager* with searchable and editable history with 
 
 [[Scripting]] describes how to use scripting interface of the application.
 
-[[Usage hints]]
+[[FAQ]] frequently asked questions
 
 h3. Development
 
 [[How to build CopyQ from the GitHub repository on Windows]]
 
 [[Running Tests]]
+
+[[Customize and build the Windows installer]]

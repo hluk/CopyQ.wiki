@@ -6,7 +6,7 @@ CopyQ is advanced *clipboard manager* with searchable and editable history with 
 
 [[Scripting]] describes how to use scripting interface of the application.
 
-[[FAQ]]
+[[Usage hints]]
 
 h3. Development
 

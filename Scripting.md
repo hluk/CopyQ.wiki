@@ -36,8 +36,15 @@ For example to search for an item as in the previous script but in all tabs you'
             print("Match in tab \"" + Tabs[i] + "\" item number " + j + ".\n");
     }
 
+Scripting Functions
+-------------------
+As mentioned above all command line options are also available for scripting e.g.: `show()`, `hide()`, `toggle()`, `copy()`, `paste()`, .... Additional there are the following scripting functions:
+
+* `str(...)` - returns argument as string
+* `input()` - returns the selected item(s) in the item list
+
 Example Commands with Scripting
---------------------------------
+-------------------------------
 Hint: With CopyQ 2.0.2 the syntax will be a bit easier see [#156](https://github.com/hluk/CopyQ/issues/156)
 
 * UPPERCASE/lowercase    

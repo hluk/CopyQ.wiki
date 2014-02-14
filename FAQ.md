@@ -22,3 +22,16 @@ see issue [#165](https://github.com/hluk/CopyQ/issues/165#issuecomment-34957089)
 ### <a name="3">How to open the menu or contextmenu with only the keyboard</a>
 1. use `Alt+I` to open the item menu
 1. use the `Menu` key on your keyboard to open the contextmenu of an item
+
+### Is it possible to hide menu bar to have even cleaner main window?
+Menu bar can be hidden by modifying style sheet of current theme.
+  1. Open Preferences dialog (Ctrl+P),
+  2. go to Appearance,
+  3. click "Edit Theme" button,
+  4. find `menu_bar_css` option and add `height: 0` so it will be something like:
+```
+menu_bar_css="
+    ;height: 0
+    ;background: ${bg}
+    ;color: ${fg}"
+```

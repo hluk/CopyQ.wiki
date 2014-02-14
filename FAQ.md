@@ -2,7 +2,7 @@
 
 * [How to preserve the order of copied items on copy or pasting multiple items](#1)
 * [How does pasting single/multiple items internally work](#2)
-* [How to open the menu or contextmenu with the keyboard](#3)
+* [How to open the menu or contextmenu with only the keyboard](#3)
 
 # Questions and answers
 

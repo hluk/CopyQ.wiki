@@ -2,6 +2,7 @@
 
 * [How to preserve the order of copied items on copy or pasting multiple items](#1)
 * [How does pasting single/multiple items internally work](#2)
+* [How to open the menu or contextmenu with the keyboard](#3)
 
 # Questions and answers
 
@@ -17,3 +18,7 @@ see issue [#165](https://github.com/hluk/CopyQ/issues/165#issuecomment-34745058)
 If you select more items and press `Return`, just the concatenated text of selected items is put into clipboard. Thought it could do more in future, like join HTML, images or other formats.
 
 see issue [#165](https://github.com/hluk/CopyQ/issues/165#issuecomment-34957089)
+
+### <a name="3">How to open the menu or contextmenu with only the keyboard</a>
+1. use `Alt+I` to open the item menu
+1. use the `Menu` key on your keyboard to open the contextmenu of an item

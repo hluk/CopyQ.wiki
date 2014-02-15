@@ -38,10 +38,11 @@ For example to search for an item as in the previous script but in all tabs you'
 
 Scripting Functions
 -------------------
-As mentioned above all command line options are also available for scripting e.g.: `show()`, `hide()`, `toggle()`, `copy()`, `paste()`, .... Additional there are the following scripting functions:
+As mentioned above, all command line options are also available for scripting e.g.: `show()`, `hide()`, `toggle()`, `copy()`, `paste()`. Additionally there are following scripting functions:
 
-* `str(...)` - returns argument as string
-* `input()` - returns the selected item(s) in the item list
+* `str(...)` - Returns argument as string.
+* `print(...)` - Print string on standard output.
+* `input()` (from v2.0.2) - Returns bytes read from standard input. This is also the input passed to user commands.
 
 Example Commands with Scripting
 -------------------------------

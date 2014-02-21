@@ -15,3 +15,5 @@ h3. Development
 [[Running Tests]]
 
 [[Customize and build the Windows installer]]
+
+[[Text Encoding]]

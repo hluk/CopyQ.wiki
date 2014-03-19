@@ -60,7 +60,7 @@ For example Qt 5.2.1 and MinGW 4.8: `cmake -DWITH_QT5=TRUE -DCMAKE_BUILD_TYPE=De
 If you would like to use the CopyQ build on another Windows without Qt 5.2.1 installation you have to copy some files from Qt 5.2.1 into the CopyQ directory:
 
 My CopyQ directory looks like this:
-`
+```
 |   copyq.com
 |   copyq.exe
 |   icudt51.dll
@@ -112,4 +112,4 @@ My CopyQ directory looks like this:
         solarized-dark.ini
         solarized-light.ini
         wine.ini
-`
+```

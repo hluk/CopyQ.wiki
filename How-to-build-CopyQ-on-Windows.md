@@ -51,6 +51,7 @@ For example Qt 5.2.1 and MinGW 4.8: `cmake -DWITH_QT5=TRUE -DCMAKE_BUILD_TYPE=De
 # Build
 ## with MinGW
 * Execute via command line in the **build** directory: `mingw32-make`
+
 ## with VC2010
 * Open `Visual Studio Command Prompt (2010)` via start menu
 * Execute in the **build** directory: `msbuild copyq.sln /p:Configuration=Release`

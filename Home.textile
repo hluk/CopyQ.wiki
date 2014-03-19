@@ -10,7 +10,7 @@ CopyQ is advanced *clipboard manager* with searchable and editable history with 
 
 h3. Development
 
-[[How to build CopyQ from the GitHub repository on Windows]]
+[[How to build CopyQ on Windows]]
 
 [[Running Tests]]
 

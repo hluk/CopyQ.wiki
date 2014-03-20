@@ -1,5 +1,5 @@
 # Hints
-* **The official build of CopyQ is done with Qt 4.8.5 and Visual Studio C++ 2010**
+* **The official build of CopyQ is done with Qt 4.8.5 and Visual Studio C++ 2010** (Note: The official build is not using Qt 5 only because the huge size of [ICU](http://qt-project.org/wiki/Qt-5-ICU) libraries which are going to be removed anyway.)
 * This manual is based on Windows XP PRO SP3 x86
 * If want to see console logs you have to redirect stdout and stderr with appending `1> logfile 2>&1`
 e.g. `copyq.exe 1> server.log 2>&1`
@@ -37,7 +37,7 @@ You have the choice between Qt 4.8.5 + MinGW 4.4, Qt 4.8.5 + Visual Studio C++ 2
 1. clone the repository: `git clone https://github.com/hluk/CopyQ.git`
 1. change into the local copy of the repository: `cd CopyQ`
 1. create a new folder e.g. **build** and change into this directory: `mkdir build && cd build`
-1. generate the Makefiles in the **build** directory: `cmake ...`
+1. generate the Makefiles in the **build** directory: `cmake ..`
 
 Depending on which Qt version and compiler you want to use you have to generate the Makefiles differently
 * Qt 4.8.5 and MinGW 4.4: `cmake -G "MinGW Makefiles" ..`

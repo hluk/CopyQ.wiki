@@ -1,8 +1,6 @@
 # Hints
 * **The official build of CopyQ is done with Qt 4.8.5 and Visual Studio C++ 2010** (Note: The official build is not using Qt 5 only because the huge size of [ICU](http://qt-project.org/wiki/Qt-5-ICU) libraries which are going to be removed anyway.)
 * This manual is based on Windows XP PRO SP3 x86
-* If want to see console logs you have to redirect stdout and stderr with appending `1> logfile 2>&1`
-e.g. `copyq.exe 1> server.log 2>&1`
 
 # Download and install CMake 2.8.12.2
 CMake is used to generate the Makefiles.

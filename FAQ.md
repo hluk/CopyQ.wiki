@@ -4,6 +4,7 @@
 * [How does pasting single/multiple items internally work?](#2)
 * [How to open the menu or contextmenu with only the keyboard?](#3)
 * [Is it possible to hide menu bar to have even cleaner main window?](#4)
+* [How to enable logging?](#5)
 
 # Questions and answers
 
@@ -11,14 +12,14 @@
 1. reverse order of selected items with `Ctrl+Shift+R` and copy them or
 1. select items in reverse order and copy
 
-see issue [#165](https://github.com/hluk/CopyQ/issues/165#issuecomment-34745058)
+See [#165](https://github.com/hluk/CopyQ/issues/165#issuecomment-34745058)
 
 ### <a name="2">How does pasting single/multiple items internally work?</a>
 `Return` key copies the whole item (with all formats) to the clipboard and -- if the "Paste to current window" option is enabled -- it sends `Shift+Insert` to previous window. So the target application decides what format to paste on `Shift+Insert`.
 
 If you select more items and press `Return`, just the concatenated text of selected items is put into clipboard. Thought it could do more in future, like join HTML, images or other formats.
 
-see issue [#165](https://github.com/hluk/CopyQ/issues/165#issuecomment-34957089)
+See [#165](https://github.com/hluk/CopyQ/issues/165#issuecomment-34957089)
 
 ### <a name="3">How to open the menu or contextmenu with only the keyboard?</a>
 1. use `Alt+I` to open the item menu
@@ -36,3 +37,8 @@ menu_bar_css="
     ;background: ${bg}
     ;color: ${fg}"
 ```
+
+### <a name="5">How to enable logging ~~under Windows~~?</a>
+* From CopyQ 2.1.0 there are two new environment variables `COPYQ_LOG_LEVEL` and `COPYQ_LOG_FILE` you can set. See [#195](https://github.com/hluk/CopyQ/issues/195#issuecomment-38729873)
+* Before CopyQ 2.1.0: ~~If want to see console logs you have to redirect stdout and stderr with appending `1> logfile 2>&1`
+e.g. `copyq.exe 1> server.log 2>&1`~~

@@ -45,7 +45,7 @@ menu_bar_css="
 e.g. `copyq.exe 1> server.log 2>&1`~~
 
 ### <a name="6">How to export/import commands</a>
-* From CopyQ 2.1.0 there are two buttons under the `commands` tab in the preferences. `Save Selected Commands...` and `Load Commands`. Additionally you can copy and paste commands from the `commands` tab in the preferences.
+* From CopyQ 2.1.0 there are two buttons under the `Commands` tab in the preferences. `Save Selected Commands...` and `Load Commands`. Additionally you can copy and paste commands from the `Commands` tab in the preferences.
 
 See [#125](https://github.com/hluk/CopyQ/issues/125#issuecomment-33514437) and [#157](https://github.com/hluk/CopyQ/issues/157#issuecomment-39028552)
 

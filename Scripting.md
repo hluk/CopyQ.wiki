@@ -43,7 +43,7 @@ As mentioned above, all command line options are also available for scripting e.
 * `str(...)` - Returns argument as string.
 * `print(...)` - Print string on standard output.
 * `input()` (from v2.1.0) - Returns bytes read from standard input. This is also the input passed to user commands.
-* `data(...)` (from v2.1.0) - Returns data for current command (clipboard data if command was run automatically on new clipboard content, otherwise data of selected items). Use `data("?")` to list available formats.
+* `data(...)` (from v2.1.0) - Returns data for current command (clipboard data if command was run automatically on new clipboard content, otherwise data of selected items). Use `data("?")` to list available formats. For example: `data("text/plain")` will return the data of the `text/plain` format.
 
 Example Commands with Scripting
 -------------------------------

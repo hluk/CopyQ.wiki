@@ -5,6 +5,7 @@
 * [How to open the menu or contextmenu with only the keyboard?](#3)
 * [Is it possible to hide menu bar to have even cleaner main window?](#4)
 * [How to enable logging?](#5)
+* [How to export/import commands](#6)
 
 # Questions and answers
 
@@ -42,3 +43,9 @@ menu_bar_css="
 * From CopyQ 2.1.0 there are two new environment variables `COPYQ_LOG_LEVEL` and `COPYQ_LOG_FILE` you can set. See [#195](https://github.com/hluk/CopyQ/issues/195#issuecomment-38729873)
 * Before CopyQ 2.1.0: ~~If want to see console logs you have to redirect stdout and stderr with appending `1> logfile 2>&1`
 e.g. `copyq.exe 1> server.log 2>&1`~~
+
+### <a name="6">How to export/import commands</a>
+* From CopyQ 2.1.0 there are two buttons under the `commands` tab in the preferences. `Save Selected Commands...` and `Load Commands`. Additionally you can copy and paste commands from the `commands` tab in the preferences.
+
+See [#125](https://github.com/hluk/CopyQ/issues/125#issuecomment-33514437) and [#157](https://github.com/hluk/CopyQ/issues/157#issuecomment-39028552)
+

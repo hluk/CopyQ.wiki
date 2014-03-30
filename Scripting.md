@@ -42,11 +42,12 @@ As mentioned above, all command line options are also available for scripting e.
 
 * `str(...)` - Returns argument as string.
 * `print(...)` - Print string on standard output.
-* `input()` (from v2.0.2) - Returns bytes read from standard input. This is also the input passed to user commands.
+* `input()` (from v2.1.0) - Returns bytes read from standard input. This is also the input passed to user commands.
+* `data(...)` (from v2.1.0) - Returns data for current command (clipboard data if command was run automatically on new clipboard content, otherwise data of selected items). Use `data("?")` to list available formats.
 
 Example Commands with Scripting
 -------------------------------
-Hint: With CopyQ 2.0.2 the syntax will be a bit easier see [#156](https://github.com/hluk/CopyQ/issues/156)
+Hint: With CopyQ 2.1.0 the syntax will be a bit easier see [#156](https://github.com/hluk/CopyQ/issues/156)
 
 * UPPERCASE/lowercase    
 https://gist.github.com/m4r71n/6726a03d89fb23aee8c8    

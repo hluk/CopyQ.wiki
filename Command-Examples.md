@@ -1,0 +1,33 @@
+Here are some useful commands for CopyQ (version 2.2.0 or greater required).
+
+If you want to use any of the commands below, copy it to clipboard and paste it to CopyQ preferences under _Commands_ tab to the command list.
+
+### Linkify
+
+Creates interactive link from plain text.
+
+```
+[Command]
+Name=Linkify
+Match=^(https?|ftps?|file|mailto)://
+Command="copyq:\nvar link = str(arguments[1]);\nvar href = '<a href=\"###\">###</a>';\nwrite(\n  'text/plain', link,\n  'text/html', href.replace(/###/g, link)\n);"
+Separator=\\n
+Input=text/plain
+Automatic=true
+Remove=true
+Icon=\xf127
+```
+
+### Highlight Text
+
+Highlight all occurrences of a text (change `x = "text"` to match something else than text).
+
+```
+[Command]
+Name=Highlight Text
+Command="copyq:\nx = \"text\"\nstyle = \"background: yellow; text-decoration: underline\"\n\ntext = str(arguments[1])\nx = x.toLowerCase()\nlowertext = text.toLowerCase()\nhtml = \"\"\na = 0\nesc = function(a, b) {\n    return escapeHTML( text.substr(a, b - a) )\n}\n\nwhile (1) {\n    b = lowertext.indexOf(x, a)\n    if (b != -1) {\n        html += esc(a, b) + \"<span>\" + esc(b, b + x.length) + \"</span>\"\n    } else {\n        html += esc(a, text.length)\n        break\n    }\n    a = b + x.length;\n}\n\ntab( selectedtab() )\nwrite(\n    index(),\n    \"text/plain\", text,\n    \"text/html\",\n        \"<html><head><style>span{\"\n        + style +\n        \"}</style></head><body>\"\n        + html +\n        \"</body></html>\"\n)"
+Separator=\\n
+Input=text/plain
+Wait=true
+InMenu=true
+```

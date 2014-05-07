@@ -1,6 +1,6 @@
 Here are some useful commands for CopyQ (version 2.2.0 or greater required).
 
-If you want to use any of the commands below, copy it to clipboard and paste it to CopyQ preferences under _Commands_ tab to the command list.
+If you want to use any of the commands below, copy it to clipboard and paste it to CopyQ preferences to the command list under _Commands_ tab.
 
 ### Linkify
 

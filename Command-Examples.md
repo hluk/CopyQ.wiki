@@ -31,3 +31,30 @@ Input=text/plain
 Wait=true
 InMenu=true
 ```
+
+### Render HTML
+
+Render HTML code.
+
+```
+[Command]
+Name=Render HTML
+Match=^\\s*<(!|html)
+Command="copyq:\ntab(selectedtab())\nhtml = arguments[1]\nwrite(index() + 1, \"text/html\", html)"
+Separator=\\n
+Input=text/plain
+InMenu=true
+```
+
+### Translate to English
+
+Pass to text to [Google Translate](https://translate.google.com/).
+
+```
+[Command]
+Name=Translate to English
+Command="copyq:\ntext = str(arguments[1])\nurl = \"https://translate.google.com/#auto/en/???\"\n\nx = url.replace(\"???\", encodeURIComponent(text))\nhtml = '<html><head><meta http-equiv=\"refresh\" content=\"0;url=' + x + '\" /></head></html>'\n\ntab(selectedtab())\nwrite(index() + 1, \"text/html\", html)"
+Separator=\\n
+Input=text/plain
+InMenu=true
+```

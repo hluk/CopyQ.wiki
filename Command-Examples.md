@@ -71,3 +71,16 @@ InMenu=true
 Icon=\xf0ea
 Shortcut=Ctrl+Return
 ```
+
+### Render Math Equations
+
+Render math equations using [MathJax](http://www.mathjax.org/) (e.g. `$$x = {-b \pm \sqrt{b^2-4ac} \over 2a}$$`).
+
+```
+[Command]
+Name=Render Math Equations
+Command="copyq:\ntext = str(arguments[1])\njs = \"http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML\"\n\nhtml = '<html><head><script type=\"text/javascript\" src=\"' + js + '\"></script></head><body>' + escapeHTML(text) + '</body></html>';\n\ntab(selectedtab())\nwrite(index() + 1, \"text/html\", html)"
+Separator=\\n
+InMenu=true
+Icon=\xf12b
+```

@@ -58,3 +58,16 @@ Separator=\\n
 Input=text/plain
 InMenu=true
 ```
+
+### Paste and Forget
+
+Paste selected items and clear clipboard.
+
+```
+[Command]
+Name=Paste and Forget
+Command="copyq:\ntab(selectedtab())\nitems = selecteditems().split('\\n').slice(1)\nif (items.length > 1) {\n    text = \"\"\n    for (i in items)\n        text += read(i);\n    copy(text)\n} else {\n    select(items[0])\n}\n\nhide()\npaste()\ncopy(\"\")"
+InMenu=true
+Icon=\xf0ea
+Shortcut=Ctrl+Return
+```

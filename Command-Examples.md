@@ -84,3 +84,17 @@ Separator=\\n
 InMenu=true
 Icon=\xf12b
 ```
+
+### Move Images to Other Tab
+
+With this command active, images won't be saved in the first tab. This can make application a bit more snappier since big image data won't need to be loaded when main window is displayed or clipboard is stored for the first time.
+
+```
+[Command]
+Name=Move Images to Other Tab
+Input=image/png
+Automatic=true
+Remove=true
+Icon=\xf03e
+Tab=&Images
+```

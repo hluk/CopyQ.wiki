@@ -20,7 +20,7 @@ Icon=\xf127
 
 ### Highlight Text
 
-Highlight all occurrences of a text (change `x = "text"` to match something else than text).
+Highlight all occurrences of a text (change `x = "text"` to match something else than `text`).
 
 ```
 [Command]
@@ -97,4 +97,16 @@ Automatic=true
 Remove=true
 Icon=\xf03e
 Tab=&Images
+```
+
+### Copy Clipboard to Window Tabs
+
+Following command automatically adds new clipboard to tab with same name as title of the window where copy operation was performed.
+
+```
+[Command]
+Name=Window Tabs
+Command="copyq:\nitem = unpack(input())\ntabname = str(item[\"application/x-copyq-owner-window-title\"]).replace(/.* - /, \"\")\ntab(\"Windows/\" + tabname)\nwrite(\"application/x-copyq-item\", input())\n"
+Input=application/x-copyq-item
+Automatic=true
 ```

@@ -110,3 +110,14 @@ Command="copyq:\nitem = unpack(input())\ntabname = str(item[\"application/x-copy
 Input=application/x-copyq-item
 Automatic=true
 ```
+
+### Quickly Show Current Clipboard Content
+
+Quickly pop up notification with text in clipboard using `Win+Alt+C` system shortcut.
+
+```
+[Command]
+Name=Show clipboard
+Command="copyq:\nseconds = 2;\npopup(\"\", clipboard(), seconds * 1000)"
+GlobalShortcut=Meta+Alt+C
+```

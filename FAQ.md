@@ -7,6 +7,7 @@
 * [How to enable logging?](#5)
 * [How to export/import commands?](#6)
 * [Where are the notifications?](#7)
+* [How to reuse file paths copied from a file manager?](#8)
 
 # Questions and answers
 
@@ -52,3 +53,8 @@ See [#125](https://github.com/hluk/CopyQ/issues/125#issuecomment-33514437) and [
 
 ### <a name="7">Where are the notifications?</a>
 The default values for `Interval in seconds to display notifications` and `Number of lines for clipboard notification` are `0`. After increasing these values the notifications will be shown.
+
+### <a name="8">How to reuse file paths copied from a file manager?</a>
+By default only the text is stored in item list when you copy of cut files from a file manager. Other data are usually needed to be able to copy/paste files from CopyQ.
+
+You have to add new data formats (MIME) to format list in "Data" item under "Item" configuration tab. Commonly used format in many file managers is `text/uri-list`. Other special formats include `x-special/gnome-copied-files` for Nautilus, `application/x-kde-cutselection` for Dolphin. These formats are used to specify type of action (copy or cut).

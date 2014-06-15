@@ -106,9 +106,20 @@ Following command automatically adds new clipboard to tab with same name as titl
 ```
 [Command]
 Name=Window Tabs
-Command="copyq:\nitem = unpack(input())\ntabname = str(item[\"application/x-copyq-owner-window-title\"]).replace(/.* - /, \"\")\ntab(\"Windows/\" + tabname)\nwrite(\"application/x-copyq-item\", input())\n"
+Command="copyq:
+    item = unpack(input())
+    window_title = item[\"application/x-copyq-owner-window-title\"]
+    if (window_title) {
+        // Remove the part of window title before dash
+        // (it's usually document name or URL).
+        tabname = str(window_title).replace(/.* (-|\x2013) /, \"\")
+        tab(\"Windows/\" + tabname)
+        write(\"application/x-copyq-item\", input())
+    }
+    "
 Input=application/x-copyq-item
 Automatic=true
+Icon=\xf009
 ```
 
 ### Quickly Show Current Clipboard Content

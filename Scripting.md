@@ -26,14 +26,14 @@ By default commands and functions work with items in the first tab. Calling `rea
 For example to search for an item as in the previous script but in all tabs you'll have to run:
 
     var match = "MATCH-THIS";
-    var Tabs = tab().split("\n");
-    for (var i in Tabs) {
-        tab(Tabs[i]);
+    var tabs = tab();
+    for (var i in tabs) {
+        tab(tabs[i]);
         var j = 0;
         while (j < size() && str(read(j)).indexOf(match) === -1)
             ++j;
         if (j < size())
-            print("Match in tab \"" + Tabs[i] + "\" item number " + j + ".\n");
+            print("Match in tab \"" + tabs[i] + "\" item number " + j + ".\n");
     }
 
 Scripting Functions

@@ -10,8 +10,14 @@ Creates interactive link from plain text.
 [Command]
 Name=Linkify
 Match=^(https?|ftps?|file|mailto)://
-Command="copyq:\nvar link = str(arguments[1]);\nvar href = '<a href=\"###\">###</a>';\nwrite(\n  'text/plain', link,\n  'text/html', href.replace(/###/g, link)\n);"
-Separator=\\n
+Command="
+    copyq:
+    var link = str(arguments[1]);
+    var href = '<a href=\"###\">###</a>';
+    write(
+      'text/plain', link,
+      'text/html', href.replace(/###/g, link)
+    );"
 Input=text/plain
 Automatic=true
 Remove=true
@@ -25,8 +31,42 @@ Highlight all occurrences of a text (change `x = "text"` to match something else
 ```
 [Command]
 Name=Highlight Text
-Command="copyq:\nx = \"text\"\nstyle = \"background: yellow; text-decoration: underline\"\n\ntext = str(arguments[1])\nx = x.toLowerCase()\nlowertext = text.toLowerCase()\nhtml = \"\"\na = 0\nesc = function(a, b) {\n    return escapeHTML( text.substr(a, b - a) )\n}\n\nwhile (1) {\n    b = lowertext.indexOf(x, a)\n    if (b != -1) {\n        html += esc(a, b) + \"<span>\" + esc(b, b + x.length) + \"</span>\"\n    } else {\n        html += esc(a, text.length)\n        break\n    }\n    a = b + x.length;\n}\n\ntab( selectedtab() )\nwrite(\n    index(),\n    \"text/plain\", text,\n    \"text/html\",\n        \"<html><head><style>span{\"\n        + style +\n        \"}</style></head><body>\"\n        + html +\n        \"</body></html>\"\n)"
-Separator=\\n
+Command="
+    copyq:
+    x = 'text'
+    style = 'background: yellow; text-decoration: underline'
+    
+    text = str(arguments[1])
+    x = x.toLowerCase()
+    lowertext = text.toLowerCase()
+    html = ''
+    a = 0
+    esc = function(a, b) {
+        return escapeHTML( text.substr(a, b - a) )
+    }
+    
+    while (1) {
+        b = lowertext.indexOf(x, a)
+        if (b != -1) {
+            html += esc(a, b) + '<span>' + esc(b, b + x.length) + '</span>'
+        } else {
+            html += esc(a, text.length)
+            break
+        }
+        a = b + x.length;
+    }
+    
+    tab( selectedtab() )
+    write(
+        index(),
+        'text/plain', text,
+        'text/html',
+            '<html><head><style>span{'
+            + style +
+            '}</style></head><body>'
+            + html +
+            '</body></html>'
+    )"
 Input=text/plain
 Wait=true
 InMenu=true
@@ -40,8 +80,11 @@ Render HTML code.
 [Command]
 Name=Render HTML
 Match=^\\s*<(!|html)
-Command="copyq:\ntab(selectedtab())\nhtml = arguments[1]\nwrite(index() + 1, \"text/html\", html)"
-Separator=\\n
+Command="
+    copyq:
+    tab(selectedtab())
+    html = arguments[1]
+    write(index() + 1, 'text/html', html)"
 Input=text/plain
 InMenu=true
 ```
@@ -66,7 +109,22 @@ Paste selected items and clear clipboard.
 ```
 [Command]
 Name=Paste and Forget
-Command="copyq:\ntab(selectedtab())\nitems = selecteditems().split('\\n').slice(1)\nif (items.length > 1) {\n    text = \"\"\n    for (i in items)\n        text += read(i);\n    copy(text)\n} else {\n    select(items[0])\n}\n\nhide()\npaste()\ncopy(\"\")"
+Command="
+    copyq:
+    tab(selectedtab())
+    items = selecteditems()
+    if (items.length > 1) {
+        text = ''
+        for (i in items)
+            text += read(i);
+        copy(text)
+    } else {
+        select(items[0])
+    }
+    
+    hide()
+    paste()
+    copy('')"
 InMenu=true
 Icon=\xf0ea
 Shortcut=Ctrl+Return
@@ -79,8 +137,15 @@ Render math equations using [MathJax](http://www.mathjax.org/) (e.g. `$$x = {-b 
 ```
 [Command]
 Name=Render Math Equations
-Command="copyq:\ntext = str(arguments[1])\njs = \"http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML\"\n\nhtml = '<html><head><script type=\"text/javascript\" src=\"' + js + '\"></script></head><body>' + escapeHTML(text) + '</body></html>';\n\ntab(selectedtab())\nwrite(index() + 1, \"text/html\", html)"
-Separator=\\n
+Command="
+    copyq:
+    text = str(arguments[1])
+    js = 'http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML'
+    
+    html = '<html><head><script type=\"text/javascript\" src=\"' + js + '\"></script></head><body>' + escapeHTML(text) + '</body></html>';
+    
+    tab(selectedtab())
+    write(index() + 1, 'text/html', html)"
 InMenu=true
 Icon=\xf12b
 ```

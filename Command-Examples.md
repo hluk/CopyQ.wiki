@@ -12,7 +12,7 @@ Name=Linkify
 Match=^(https?|ftps?|file|mailto)://
 Command="
     copyq:
-    var link = str(arguments[1]);
+    var link = str(input());
     var href = '<a href=\"###\">###</a>';
     write(
       'text/plain', link,
@@ -36,7 +36,7 @@ Command="
     x = 'text'
     style = 'background: yellow; text-decoration: underline'
     
-    text = str(arguments[1])
+    text = str(input())
     x = x.toLowerCase()
     lowertext = text.toLowerCase()
     html = ''
@@ -83,8 +83,7 @@ Match=^\\s*<(!|html)
 Command="
     copyq:
     tab(selectedtab())
-    html = arguments[1]
-    write(index() + 1, 'text/html', html)"
+    write(index() + 1, 'text/html', input())"
 Input=text/plain
 InMenu=true
 ```
@@ -96,7 +95,7 @@ Pass to text to [Google Translate](https://translate.google.com/).
 ```
 [Command]
 Name=Translate to English
-Command="copyq:\ntext = str(arguments[1])\nurl = \"https://translate.google.com/#auto/en/???\"\n\nx = url.replace(\"???\", encodeURIComponent(text))\nhtml = '<html><head><meta http-equiv=\"refresh\" content=\"0;url=' + x + '\" /></head></html>'\n\ntab(selectedtab())\nwrite(index() + 1, \"text/html\", html)"
+Command="copyq:\ntext = str(input())\nurl = \"https://translate.google.com/#auto/en/???\"\n\nx = url.replace(\"???\", encodeURIComponent(text))\nhtml = '<html><head><meta http-equiv=\"refresh\" content=\"0;url=' + x + '\" /></head></html>'\n\ntab(selectedtab())\nwrite(index() + 1, \"text/html\", html)"
 Separator=\\n
 Input=text/plain
 InMenu=true
@@ -139,13 +138,14 @@ Render math equations using [MathJax](http://www.mathjax.org/) (e.g. `$$x = {-b 
 Name=Render Math Equations
 Command="
     copyq:
-    text = str(arguments[1])
+    text = str(input())
     js = 'http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML'
     
     html = '<html><head><script type=\"text/javascript\" src=\"' + js + '\"></script></head><body>' + escapeHTML(text) + '</body></html>';
     
     tab(selectedtab())
     write(index() + 1, 'text/html', html)"
+Input=text/plain
 InMenu=true
 Icon=\xf12b
 ```

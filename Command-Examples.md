@@ -95,8 +95,16 @@ Pass to text to [Google Translate](https://translate.google.com/).
 ```
 [Command]
 Name=Translate to English
-Command="copyq:\ntext = str(input())\nurl = \"https://translate.google.com/#auto/en/???\"\n\nx = url.replace(\"???\", encodeURIComponent(text))\nhtml = '<html><head><meta http-equiv=\"refresh\" content=\"0;url=' + x + '\" /></head></html>'\n\ntab(selectedtab())\nwrite(index() + 1, \"text/html\", html)"
-Separator=\\n
+Command="
+    copyq:
+    text = str(input())
+    url = \"https://translate.google.com/#auto/en/???\"
+    
+    x = url.replace(\"???\", encodeURIComponent(text))
+    html = '<html><head><meta http-equiv=\"refresh\" content=\"0;url=' + x + '\" /></head></html>'
+    
+    tab(selectedtab())
+    write(index() + 1, \"text/html\", html)"
 Input=text/plain
 InMenu=true
 ```
@@ -194,6 +202,9 @@ Quickly pop up notification with text in clipboard using `Win+Alt+C` system shor
 ```
 [Command]
 Name=Show clipboard
-Command="copyq:\nseconds = 2;\npopup(\"\", clipboard(), seconds * 1000)"
+Command="
+    copyq:
+    seconds = 2;
+    popup(\"\", clipboard(), seconds * 1000)"
 GlobalShortcut=Meta+Alt+C
 ```

@@ -213,6 +213,7 @@ GlobalShortcut=Meta+Alt+C
 
 Requires CopyQ 2.4.0 or greater.
 
+```
 [Command]
 Name=Replace in Selection
 Command="
@@ -247,3 +248,4 @@ Command="
     }"
 Icon=\xf040
 GlobalShortcut=Meta+Alt+R
+```

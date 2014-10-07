@@ -2,6 +2,19 @@ Here are some useful commands for CopyQ (version 2.2.0 or greater required).
 
 If you want to use any of the commands below, copy it to clipboard and paste it to CopyQ preferences to the command list under _Commands_ tab.
 
+### Join Selected Items
+
+Creates new item containing concatenated text of selected items.
+
+```
+[Command]
+Name=Join Selected Items
+Command=copyq add %1
+InMenu=true
+Icon=\xf066
+Shortcut=Space
+```
+
 ### Linkify
 
 Creates interactive link from plain text.

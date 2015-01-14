@@ -8,6 +8,7 @@
 * [How to export/import commands?](#6)
 * [Where are the notifications?](#7)
 * [How to reuse file paths copied from a file manager?](#8)
+* [How to paste as plain text?](#9)
 
 # Questions and answers
 
@@ -58,3 +59,21 @@ The default values for `Interval in seconds to display notifications` and `Numbe
 By default only the text is stored in item list when you copy of cut files from a file manager. Other data are usually needed to be able to copy/paste files from CopyQ.
 
 You have to add new data formats (MIME) to format list in "Data" item under "Item" configuration tab. Commonly used format in many file managers is `text/uri-list`. Other special formats include `x-special/gnome-copied-files` for Nautilus, `application/x-kde-cutselection` for Dolphin. These formats are used to specify type of action (copy or cut).
+
+### <a name="9">How to paste as plain text?</a>
+* In the `Commands/Global Shortcuts dialog [F6]` you can `Add` the command `Paste clipboard as plain text` and set the desired `Global Shortcut`.
+* You can also use the following command to paste an item from the item list with `Shift+Return` or with the help of the context menu:
+```
+[Command]
+Name=Paste as Plain Text
+Command="
+    copyq:
+    copy(input());
+    paste();"
+Input=text/plain
+InMenu=true
+HideWindow=true
+Icon=\xf0ea
+Shortcut=Shift+Return
+GlobalShortcut=DISABLED
+````

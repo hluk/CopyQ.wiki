@@ -63,3 +63,4 @@ You have to add new data formats (MIME) to format list in "Data" item under "Ite
 ### <a name="9">How to paste as plain text?</a>
 * In the `Commands/Global Shortcuts dialog [F6]` you can `Add` the command `Paste clipboard as plain text` and set the desired `Global Shortcut`.
 * In the `Commands/Global Shortcuts dialog [F6]` you can `Add` the command `Paste as Plain Text`. You can now to paste an item as plain text from the item list with `Shift+Return` or with the help of the context menu.
+* You can also disallow rich text storing (so Shift+Enter pastes plain text out-of-the-box) -- go to preferences, "Items" tab and uncheck "Web" checkbox under "Text" uncheck "HTML" checkbox. See [#308](https://github.com/hluk/CopyQ/issues/308#issuecomment-69925390)

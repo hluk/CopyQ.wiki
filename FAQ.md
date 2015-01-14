@@ -62,18 +62,4 @@ You have to add new data formats (MIME) to format list in "Data" item under "Ite
 
 ### <a name="9">How to paste as plain text?</a>
 * In the `Commands/Global Shortcuts dialog [F6]` you can `Add` the command `Paste clipboard as plain text` and set the desired `Global Shortcut`.
-* You can also use the following command to paste an item from the item list with `Shift+Return` or with the help of the context menu:
-```
-[Command]
-Name=Paste as Plain Text
-Command="
-    copyq:
-    copy(input());
-    paste();"
-Input=text/plain
-InMenu=true
-HideWindow=true
-Icon=\xf0ea
-Shortcut=Shift+Return
-GlobalShortcut=DISABLED
-````
+* In the `Commands/Global Shortcuts dialog [F6]` you can `Add` the command `Paste as Plain Text`. You can now to paste an item as plain text from the item list with `Shift+Return` or with the help of the context menu.

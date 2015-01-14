@@ -1,6 +1,6 @@
-Here are some useful commands for CopyQ (version 2.2.0 or greater required).
+Here are some useful commands for creating custom menu items, global shortcuts and automatically process new clipboard content in CopyQ.
 
-If you want to use any of the commands below, copy it to clipboard and paste it to CopyQ preferences to the command list under _Commands_ tab.
+If you want to use any of the commands below, copy it to clipboard and paste it to the command list in Command dialog (opened with F6 shortcut).
 
 ### Join Selected Items
 

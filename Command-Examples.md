@@ -262,3 +262,11 @@ Command="
 Icon=\xf040
 GlobalShortcut=Meta+Alt+R
 ```
+
+## Other Commands
+
+[Save Item/Clipboard To a File](https://gist.github.com/hluk/64dae8b25cd21e6141dd)
+[Store Copy Time](https://gist.github.com/hluk/4a7be6db8fe1c072469e)
+[Save Texts on Disk](https://gist.github.com/hluk/be4481e6c72ab607c074)
+[Undoable Move to Trash](https://gist.github.com/hluk/c64f91454c6983fb5433)
+[Special Tab for Frequently Copied Items](https://gist.github.com/hluk/de52be0fb01024dd8f7b)

@@ -269,4 +269,5 @@ GlobalShortcut=Meta+Alt+R
 - [Store Copy Time](https://gist.github.com/hluk/4a7be6db8fe1c072469e)
 - [Save Texts on Disk](https://gist.github.com/hluk/be4481e6c72ab607c074)
 - [Undoable Move to Trash](https://gist.github.com/hluk/c64f91454c6983fb5433)
-- [Special Tab for Frequently Copied Items](https://gist.github.com/hluk/de52be0fb01024dd8f7b)
+- [Tab for Frequently Copied Items](https://gist.github.com/hluk/de52be0fb01024dd8f7b)
+- [Tab for URLs with Title and Icon](https://gist.github.com/hluk/b598ab08e00ce9618b33) (requires CopyQ 2.4.5 and up)

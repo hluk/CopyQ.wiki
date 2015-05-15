@@ -271,3 +271,4 @@ GlobalShortcut=Meta+Alt+R
 - [Undoable Move to Trash](https://gist.github.com/hluk/c64f91454c6983fb5433)
 - [Tab for Frequently Copied Items](https://gist.github.com/hluk/de52be0fb01024dd8f7b)
 - [Tab for URLs with Title and Icon](https://gist.github.com/hluk/b598ab08e00ce9618b33) (requires CopyQ 2.4.5 and up)
+- [Dialog for Pasting Snippets from Tab](https://gist.github.com/hluk/af37cd2ca650c92ed0fa)

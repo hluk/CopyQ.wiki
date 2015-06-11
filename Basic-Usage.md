@@ -10,7 +10,7 @@ Start the CopyQ with command `copyq` or just double-click the program icon.
 
 This starts clipboard monitor, command interface and graphical interface accessible from tray. By default the application *stores any new clipboard content in list in the first tab*. This can be temporarily disabled from *File* and tray menus or permanently disabled from configuration.
 
-Main window can be opened by either left clicking on tray icon, running command `copyq show` or using system-wide shortcut (configurable from Preferences).
+Main window can be opened by either left clicking on tray icon, running command `copyq show` or using shortcut which can be added from Command Dialog [F6].
 
 Basic Clipboard Manipulation
 ----------------------------

@@ -270,3 +270,4 @@ GlobalShortcut=Meta+Alt+R
 - [Tab for Frequently Copied Items](https://gist.github.com/hluk/de52be0fb01024dd8f7b)
 - [Tab for URLs with Title and Icon](https://gist.github.com/hluk/b598ab08e00ce9618b33)
 - [Dialog for Pasting Snippets from Tab](https://gist.github.com/hluk/af37cd2ca650c92ed0fa)
+- [Search All Tabs](https://gist.github.com/hluk/95889230aeea2388dea5)

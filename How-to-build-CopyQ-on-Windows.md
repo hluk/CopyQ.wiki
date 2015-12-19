@@ -1,6 +1,8 @@
-# Hints
-* **The official build of CopyQ is done with Qt 4.8.5 and Visual Studio C++ 2010** (Note: The official build is not using Qt 5 only because the huge size of [ICU](http://qt-project.org/wiki/Qt-5-ICU) libraries which are going to be removed anyway.)
-* This manual is based on Windows XP PRO SP3 x86
+# Notes
+* The official CopyQ is build with Qt 4.8.7 and Visual Studio C++ 2010
+* Qt 5 is not used for official build because on Windows it uses huge [ICU](https://wiki.qt.io/Qt-5-ICU) libraries (which are hopefully going to be removed from Qt soon)
+* Use latest libraries and build tools (versions in this manual are out-of-date)
+* Compiler toolkit must be same for Qt and CopyQ
 
 # Download and install CMake 2.8.12.2
 CMake is used to generate the Makefiles.

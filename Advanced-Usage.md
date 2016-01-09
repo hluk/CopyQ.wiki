@@ -22,8 +22,6 @@ Sessions
 
 You can run multiple instances of the application given that they have different session names.
 
-![Different Sessions Running in Parallel](https://sourceforge.net/p/copyq/wiki/Advanced%20Usage/attachment/copyq-sessions_2013-07-07-112153.png)
-
 To start new instance with `test1` name, run:
 
     copyq --session=test1
@@ -38,12 +36,12 @@ In the same manner you can manipulate the session. E.g. to add an item to first 
 
     copyq --session=test1 add "Some text"
 
+Default session has empty name but it can be overridden by setting `COPYQ_SESSION_NAME` environment variable.
+
 Writing Raw Data
 ----------------
 
 Application allows you to save any kind of data using *drag and drop* or scripting interface.
-
-![Added Image Using Command Line Interface](https://sourceforge.net/p/copyq/wiki/Advanced%20Usage/attachment/copyq-image-script_2013-07-07-114319.png)
 
 To add an image to `Images` tab you can run:
 

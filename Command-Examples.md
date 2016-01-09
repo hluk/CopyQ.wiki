@@ -261,6 +261,27 @@ Icon=\xf040
 GlobalShortcut=Meta+Alt+R
 ```
 
+### Copy Nth Item
+
+Copy item in row depending on which shortcut was pressed. E.g. <kbd>Ctrl</kbd>+<kbd>2</kbd> for item in row "2".
+
+Requires CopyQ version greater than 2.5.0.
+
+```
+[Command]
+Name=Copy Nth Item
+Command="
+    copyq:
+    var shortcut = str(data(\"application/x-copyq-shortcut\"))
+    var number = shortcut ? shortcut.replace(/^\\D+/g, '') : currentItem();
+    selectItems(number)
+    copy(\"application/x-copyq-item\", pack(getItem(number)))"
+InMenu=true
+Icon=\xf0cb
+Shortcut=ctrl+1, ctrl+2, ctrl+3, ctrl+4, ctrl+5, ctrl+6, ctrl+7, ctrl+8, ctrl+9, ctrl+0
+GlobalShortcut=meta+shift+w, meta+shift+e, meta+shift+q, DISABLED
+```
+
 ## Other Commands
 
 - [Save Item/Clipboard To a File](https://gist.github.com/hluk/64dae8b25cd21e6141dd)

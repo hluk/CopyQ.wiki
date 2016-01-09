@@ -72,5 +72,7 @@ You can find configuration and save items in:
 - Windows folder `%APPDATA%\copyq` for installed version of the app or `config` folder in unzipped portable version,
 - Linux directory `~/.config/copyq`.
 
+**NOTE:** Main configuration for installed version of the app on Windows is stored in registry.
+
 ### <a name="11">Why are items and configuration not saved?</a>
 Check access rights to configuration directory and files.

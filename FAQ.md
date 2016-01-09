@@ -9,6 +9,8 @@
 * [Where are the notifications?](#7)
 * [How to reuse file paths copied from a file manager?](#8)
 * [How to paste as plain text?](#9)
+* [Where to find saved items and configuration?](#10)
+* [Why are items and configuration not saved?](#11)
 
 # Questions and answers
 
@@ -64,3 +66,11 @@ You have to add new data formats (MIME) to format list in "Data" item under "Ite
 * In the `Commands/Global Shortcuts dialog [F6]` you can `Add` the command `Paste clipboard as plain text` and set the desired `Global Shortcut`.
 * In the `Commands/Global Shortcuts dialog [F6]` you can `Add` the command `Paste as Plain Text`. You can now to paste an item as plain text from the item list with `Shift+Return` or with the help of the context menu.
 * You can also disallow rich text storing (so Shift+Enter pastes plain text out-of-the-box) -- go to preferences, "Items" tab and uncheck "Web" checkbox under "Text" uncheck "HTML" checkbox. See [#308](https://github.com/hluk/CopyQ/issues/308#issuecomment-69925390)
+
+### <a name="10">Where to find saved items and configuration?</a>
+You can find configuration and save items in:
+- Windows folder `%APPDATA%\copyq` for installed version of the app or `config` folder in unzipped portable version,
+- Linux directory `~/.config/copyq`.
+
+### <a name="11">Why are items and configuration not saved?</a>
+Check access rights to configuration directory and files.

@@ -26,7 +26,7 @@ You can **edit text of selected items** in the list by pressing <kbd>F2</kbd>. A
 
 Create **new item** with <kbd>Ctrl</kbd>+<kbd>N</kbd>, type some text and press <kbd>F2</kbd>.
 
-**Copy the selected items** back to clipboard with <kbd>Enter</kbd> or <kbd>Ctrl+C<kbd>.
+**Copy the selected items** back to clipboard with <kbd>Enter</kbd> or <kbd>Ctrl</kbd>+<kbd>C</kbd>.
 
 **Move items** around with <kbd>Ctrl</kbd>+<kbd>Down</kbd> and <kbd>Ctrl</kbd>+<kbd>Up</kbd>.
 
@@ -36,7 +36,7 @@ You can move important or special items to new tabs (see [[Tabs|Advanced-Usage#T
 
 In the list you can simply **search for text by typing some text**.
 
-For example typing "Example" will hide items that don't contain "Example" text. Pressing **enter** moves the selected item to top of list (and to the clipboard).
+For example typing "Example" will hide items that don't contain "Example" text. Press <kbd>Enter</kbd> to copy the first found item.
 
 ## Tray
 

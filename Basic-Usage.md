@@ -1,42 +1,50 @@
-Basic Usage
-===========
-
 This page describes some of the basic functionality of CopyQ clipboard manager.
 
-Starting the Application
-------------------------
+## Start the App
 
-Start the CopyQ with command `copyq` or just double-click the program icon.
+Start the CopyQ double-click the program icon or run command `copyq`.
+This starts graphical interface which can be accessed from tray.
+Click on the tray icon to show application window (alternatively right-click on tray icon and select "Show/Hide" or run `copyq show` command).
 
-This starts clipboard monitor, command interface and graphical interface accessible from tray. By default the application *stores any new clipboard content in list in the first tab*. This can be temporarily disabled from *File* and tray menus or permanently disabled from configuration.
+Main element in the window is **list with clipboard history**.
+By default the application **stores any new clipboard content** in the list.
+This can be temporarily disabled from "File" menu or tray menu or permanently **disabled in configuration** (clear "Tab for storing clipboard" in "History" config tab).
 
-Main window can be opened by either left clicking on tray icon, running command `copyq show` or using shortcut which can be added from Command Dialog [F6].
+If you copy some text it will immediately show at the top of the list.
+Try copying few times to see how this works.
+You should be able to copy parts of web pages and images if you installed CopyQ with image and web support.
 
-Basic Clipboard Manipulation
-----------------------------
+To assign **system shortcut to quickly open and close application window**:
+- open Command dialog from "File" menu "Command/Global Shortcuts...",
+- click "Add" button,
+- select "Show/hide main window" from list and click OK,
+- change "Global Shortcut" option.
 
-Try to copy some text to clipboard.
+## Basic Item Manipulation
 
-The copied text should be immediately accessible as first item in the list in main window. You can *edit* the item by selecting it and pressing **F2** key. After editing *save* the item with **F2** key.
+You can **edit text of selected items** in the list by pressing <kbd>F2</kbd>. After editing **save the text** with <kbd>F2</kbd>.
 
-Create *new item* with **Ctrl+N** and type "test" and press **F2**. This creates new item at the top of the list and changes text in clipboard to "test".
+Create **new item** with <kbd>Ctrl</kbd>+<kbd>N</kbd>, type some text and press <kbd>F2</kbd>.
 
-Searching
----------
+**Copy the selected items** back to clipboard with <kbd>Enter</kbd> or <kbd>Ctrl+C<kbd>.
 
-In the list you can *search* for items just by *typing some text*.
+**Move items** around with <kbd>Ctrl</kbd>+<kbd>Down</kbd> and <kbd>Ctrl</kbd>+<kbd>Up</kbd>.
 
-For example type "test" to hide items that don't contain "test" text. Pressing **enter** moves the selected item to top of list (and to the clipboard).
+You can move important or special items to new tabs (see [[Tabs|Advanced-Usage#Tabs]] for more info).
 
-Tray
-----
+## Search
 
-To quickly copy item to clipboard you can select the item in tray menu. To display the menu either right-click on tray icon, run command `copyq menu` or use a custom system-wide shortcut.
+In the list you can simply **search for text by typing some text**.
+
+For example typing "Example" will hide items that don't contain "Example" text. Pressing **enter** moves the selected item to top of list (and to the clipboard).
+
+## Tray
+
+To quickly copy item to clipboard you can select the item from tray menu. To display the menu either right-click on tray icon, run command `copyq menu` or use a custom system shortcut.
 
 After selecting an item in tray menu and pressing enter (pressing a number key works as well) the item is copied to the clipboard.
 
-Command Line
-------------
+## Command Line
 
 Tabs, items, clipboard and configuration can be changed through command line interface. Run command `copyq help` to see complete list of commands and their description.
 
@@ -61,8 +69,7 @@ This will print:
     This is the first note.
     This is second note.
 
-More Advanced Usage
--------------------
+## Advanced Usage
 
 Among other things that are possible with CopyQ are:
  * open video player if text copied in clipboard is URL with multimedia,

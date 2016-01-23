@@ -100,7 +100,7 @@ The following options can be set for commands. If unsure when given option does,
   The command to run.
 
   This can contain either:
-  - simple command line (e.g. `copyq popup %1`<sup>[2]</sup>),
+  - simple command line (e.g. `copyq popup %1` - expression `%1` means text of the selected item or clipboard),
   - input for command interpreter (prefixed with `bash:`, `powershell:`, `python:` etc.) or
   - CopyQ script (prefixed with `copyq:`).
 
@@ -152,4 +152,3 @@ You can backup or share commands by saving them in a file ("Save Selected Comman
 The saved commands can be loaded back to command list ("Load Commands..." button) or pasted to the list from clipboard.
 
 [1]: https://doc.qt.io/qt-4.8/qregexp.html#introduction
-[2]: Expression `%1` means text of the selected item or clipboard (different format if "Format" is set).

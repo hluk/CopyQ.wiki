@@ -6,7 +6,7 @@ If you want to use any of the commands below, copy it to clipboard and paste it 
 
 Creates new item containing concatenated text of selected items.
 
-```
+```ini
 [Command]
 Name=Join Selected Items
 Command=copyq add %1
@@ -19,7 +19,7 @@ Shortcut=Space
 
 Creates interactive link from plain text.
 
-```
+```ini
 [Command]
 Name=Linkify
 Match=^(https?|ftps?|file|mailto)://
@@ -41,7 +41,7 @@ Icon=\xf127
 
 Highlight all occurrences of a text (change `x = "text"` to match something else than `text`).
 
-```
+```ini
 [Command]
 Name=Highlight Text
 Command="
@@ -89,7 +89,7 @@ InMenu=true
 
 Render HTML code.
 
-```
+```ini
 [Command]
 Name=Render HTML
 Match=^\\s*<(!|html)
@@ -105,7 +105,7 @@ InMenu=true
 
 Pass to text to [Google Translate](https://translate.google.com/).
 
-```
+```ini
 [Command]
 Name=Translate to English
 Command="
@@ -126,7 +126,7 @@ InMenu=true
 
 Paste selected items and clear clipboard.
 
-```
+```ini
 [Command]
 Name=Paste and Forget
 Command="
@@ -154,7 +154,7 @@ Shortcut=Ctrl+Return
 
 Render math equations using [MathJax](http://www.mathjax.org/) (e.g. `$$x = {-b \pm \sqrt{b^2-4ac} \over 2a}$$`).
 
-```
+```ini
 [Command]
 Name=Render Math Equations
 Command="
@@ -175,7 +175,7 @@ Icon=\xf12b
 
 With this command active, images won't be saved in the first tab. This can make application a bit more snappier since big image data won't need to be loaded when main window is displayed or clipboard is stored for the first time.
 
-```
+```ini
 [Command]
 Name=Move Images to Other Tab
 Input=image/png
@@ -189,7 +189,7 @@ Tab=&Images
 
 Following command automatically adds new clipboard to tab with same name as title of the window where copy operation was performed.
 
-```
+```ini
 [Command]
 Name=Window Tabs
 Command="copyq:
@@ -212,7 +212,7 @@ Icon=\xf009
 
 Quickly pop up notification with text in clipboard using `Win+Alt+C` system shortcut.
 
-```
+```ini
 [Command]
 Name=Show clipboard
 Command="
@@ -224,7 +224,7 @@ GlobalShortcut=Meta+Alt+C
 
 ### Replace All Occurrences in Selected Text
 
-```
+```ini
 [Command]
 Name=Replace in Selection
 Command="
@@ -267,7 +267,7 @@ Copy item in row depending on which shortcut was pressed. E.g. <kbd>Ctrl</kbd>+<
 
 Requires CopyQ version greater than 2.5.0.
 
-```
+```ini
 [Command]
 Name=Copy Nth Item
 Command="

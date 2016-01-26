@@ -120,6 +120,28 @@ If unsure what an option does, hover mouse pointer over it and tool tip with des
   - simple command line (e.g. `copyq popup %1` - expression `%1` means text of the selected item or clipboard),
   - input for command interpreter (prefixed with `bash:`, `powershell:`, `python:` etc.) or
   - CopyQ script (prefixed with `copyq:`).
+  
+  You can use `COPYQ` environment variable to get path of application binary.
+
+  Current CopyQ session name is stored in `COPYQ_SESSION_NAME` environment variable (see [[Sessions|Advanced-Usage#sessions]]).
+
+  Example (call CopyQ from Python):
+
+  ```python
+  python:
+  import os
+  from subprocess import call
+  copyq = os.environ['COPYQ']
+  call([copyq, 'read', '0'])
+  ```
+
+  Example (call CopyQ from PowerShell on Windows):
+
+  ```powershell
+  powershell:
+  $Item1 = (& "$env:COPYQ" read 0 | Out-String)
+  echo "First item: $Item1"
+  ```
 
 - Action
 

@@ -45,144 +45,148 @@ The following options can be set for commands.
 
 If unsure what an option does, hover mouse pointer over it and tool tip with description will appear.
 
-- Name
+##### Name
 
-  Name of the command.
-  This is used in context menu if "In Menu" check box is enabled.
-  Use `/` in the name to create sub-menus.
+Name of the command.
+This is used in context menu if "In Menu" check box is enabled.
+Use `/` in the name to create sub-menus.
 
-- Type of Action
+##### Group: Type of Action
 
-  This group sets the main type of the command.
-  Usually only one sub-option is set.
+This group sets the main type of the command.
+Usually only one sub-option is set.
 
-  - Automatic
+###### Automatic
 
-    If enabled, the command is triggered whenever clipboard changes.
+If enabled, the command is triggered whenever clipboard changes.
 
-    Automatic items are run in order they appear in the command list.
-    No other automatic commands will be run if a triggered automatic command has "Remove Item" option set or calls `copyq ignore`.
+Automatic items are run in order they appear in the command list.
+No other automatic commands will be run if a triggered automatic command has "Remove Item" option set or calls `copyq ignore`.
 
-    The command is **applied on current clipboard data** - i.e. options below access text or other data in clipboard.
+The command is **applied on current clipboard data** - i.e. options below access text or other data in clipboard.
 
-  - In Menu
+###### In Menu
 
-    If enabled, the command can be run from main window either with application shortcut, from context menu or "Item" menu. The command can be also run from tray menu.
+If enabled, the command can be run from main window either with application shortcut, from context menu or "Item" menu. The command can be also run from tray menu.
 
-    Shortcuts can be assigned by clicking on the button next to the option.
-    These shortcuts work only when CopyQ window has focus.
+Shortcuts can be assigned by clicking on the button next to the option.
+These shortcuts work only when CopyQ window has focus.
 
-    If the command is run from **tray menu**, it is **applied on clipboard data**, otherwise it's **applied on data in selected items**.
+If the command is run from **tray menu**, it is **applied on clipboard data**, otherwise it's **applied on data in selected items**.
 
-  - Global Shortcut
+###### Global Shortcut
 
-    If enabled, the command is triggered whenever assigned shortcut is pressed.
-    These shortcuts work even when CopyQ window doesn't have focus.
+If enabled, the command is triggered whenever assigned shortcut is pressed.
+These shortcuts work even when CopyQ window doesn't have focus.
 
-    This command is **not applied on data** in clipboard nor selected items.
+This command is **not applied on data** in clipboard nor selected items.
 
-- Match Items
+##### Group: Match Items
 
-  This group is visible only for "Automatic" or "In Menu" commands.
-  Sub-options specify when the command can be used.
+This group is visible only for "Automatic" or "In Menu" commands.
+Sub-options specify when the command can be used.
 
-  - Content
+###### Content
 
-    Regular expression<sup>[1]</sup> to match text of selected items (for "In Menu" command) or clipboard (for "Automatic" command).
+Regular expression<sup>[1]</sup> to match text of selected items (for "In Menu" command) or clipboard (for "Automatic" command).
 
-    For example, `^https?://` will match simple web addresses (text starting with `http://` or `https://`).
+For example, `^https?://` will match simple web addresses (text starting with `http://` or `https://`).
 
-  - Window
+###### Window
 
-    Regular expression<sup>[1]</sup> to match window title of active window (only for "Automatic" command).
+Regular expression<sup>[1]</sup> to match window title of active window (only for "Automatic" command).
 
-    For example, ` - Chromium$` or `Mozilla Firefox$` to match some web browser window titles (`$` in the expression means end of the title).
+For example, ` - Chromium$` or `Mozilla Firefox$` to match some web browser window titles (`$` in the expression means end of the title).
 
-  - Filter
+###### Filter
 
-    A command for validating text of selected items (for "In Menu" command) or clipboard (for "Automatic" command).
+A command for validating text of selected items (for "In Menu" command) or clipboard (for "Automatic" command).
 
-    If the command exits with non-zero exit code it won't be shown in context menu and automatically triggered on clipboard change.
+If the command exits with non-zero exit code it won't be shown in context menu and automatically triggered on clipboard change.
 
-    Example, `copyq: if (tab().indexOf("Web") == -1) fail()` triggers the command only if tab "Web" is available.
+Example, `copyq: if (tab().indexOf("Web") == -1) fail()` triggers the command only if tab "Web" is available.
 
-  - Format
+###### Format
 
-    Match format of selected items or clipboard.
+Match format of selected items or clipboard.
 
-    The data of this format will be sent to **standard input** of the command - this doesn't apply if the command is triggered with global shortcut.
+The data of this format will be sent to **standard input** of the command - this doesn't apply if the command is triggered with global shortcut.
 
-- Command
+##### Command
 
-  The command to run.
+The command to run.
 
-  This can contain either:
-  - simple command line (e.g. `copyq popup %1` - expression `%1` means text of the selected item or clipboard),
-  - input for command interpreter (prefixed with `bash:`, `powershell:`, `python:` etc.) or
-  - CopyQ script (prefixed with `copyq:`).
+This can contain either:
+- simple command line (e.g. `copyq popup %1` - expression `%1` means text of the selected item or clipboard),
+- input for command interpreter (prefixed with `bash:`, `powershell:`, `python:` etc.) or
+- CopyQ script (prefixed with `copyq:`).
   
-  You can use `COPYQ` environment variable to get path of application binary.
+You can use `COPYQ` environment variable to get path of application binary.
 
-  Current CopyQ session name is stored in `COPYQ_SESSION_NAME` environment variable (see [[Sessions|Advanced-Usage#sessions]]).
+Current CopyQ session name is stored in `COPYQ_SESSION_NAME` environment variable (see [[Sessions|Advanced-Usage#sessions]]).
 
-  Example (call CopyQ from Python):
+Example (call CopyQ from Python):
 
-  ```python
-  python:
-  import os
-  from subprocess import call
-  copyq = os.environ['COPYQ']
-  call([copyq, 'read', '0'])
-  ```
+```python
+python:
+import os
+from subprocess import call
+copyq = os.environ['COPYQ']
+call([copyq, 'read', '0'])
+```
 
-  Example (call CopyQ from PowerShell on Windows):
+Example (call CopyQ from PowerShell on Windows):
 
-  ```powershell
-  powershell:
-  $Item1 = (& "$env:COPYQ" read 0 | Out-String)
-  echo "First item: $Item1"
-  ```
+```powershell
+powershell:
+$Item1 = (& "$env:COPYQ" read 0 | Out-String)
+echo "First item: $Item1"
+```
 
-- Action
+##### Group: Action
 
-  This group is visible only for "Automatic" or "In Menu" commands.
+This group is visible only for "Automatic" or "In Menu" commands.
 
-  - Copy to tab
+###### Copy to tab
 
-  Creates new item in given tab.
+Creates new item in given tab.
 
-  - Remove Item
+###### Remove Item
 
-  Removes selected items.
-  If enabled for "Automatic" command, the clipboard will be ignored and no other automatic commands will be executed.
+Removes selected items.
+If enabled for "Automatic" command, the clipboard will be ignored and no other automatic commands will be executed.
 
-- Menu Action
+##### Group: Menu Action
 
-  This group is visible only for "In Menu" commands.
+This group is visible only for "In Menu" commands.
 
-  - Hide main window after activation
+###### Hide main window after activation
 
-- Command options
+If enabled, main window will be hidden after the command is executed.
 
-  This group is visible only for "Automatic" or "In Menu" commands.
+##### Group: Command options
 
-  - Wait
+This group is visible only for "Automatic" or "In Menu" commands.
 
-  Show action dialog before applying options below.
+###### Wait
 
-  - Transform
+Show action dialog before applying options below.
 
-  Modify selected items - i.e. remove them and replace with **standard output** of the command.
+###### Transform
 
-  - Output
+Modify selected items - i.e. remove them and replace with **standard output** of the command.
 
-  Format of **standard output** to save as new item.
+###### Output
 
-  - Separator
+Format of **standard output** to save as new item.
 
-  Separator for splitting output to multiple items (`\n` to split lines).
+###### Separator
 
-  - Output tab
+Separator for splitting output to multiple items (`\n` to split lines).
+
+###### Output tab
+
+Tab for saving the output of command.
 
 ### Save and Share Commands
 

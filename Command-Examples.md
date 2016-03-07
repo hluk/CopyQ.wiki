@@ -282,6 +282,38 @@ Shortcut=ctrl+1, ctrl+2, ctrl+3, ctrl+4, ctrl+5, ctrl+6, ctrl+7, ctrl+8, ctrl+9,
 GlobalShortcut=meta+shift+w, meta+shift+e, meta+shift+q, DISABLED
 ```
 
+### Edit File
+
+Opens file referenced by selected item in external editor (uses "External editor command" from "History" config tab).
+
+Works with following path formats (some editors may not support all of these).
+
+- `C:/...`
+- `file://...`
+- `~...` (some shells)
+- `%...%...` (Windows environment variables)
+- `$...` (environment variables)
+- `/c/...` (gitbash)
+
+```ini
+[Command]
+Name=Edit File
+Match=^([a-zA-Z]:[\\\\/]|~|file://|%\\w+%|$\\w+|/)
+Command="
+    copyq:
+    var editor = config('editor')
+    
+    var fileName = str(input())
+      .replace(/^\\/([a-zA-Z])\\//, '$1:/')
+      .replace(/^file:\\/\\//, '')
+    
+    execute(editor, fileName)"
+Input=text/plain
+InMenu=true
+Icon=\xf040
+Shortcut=f4
+```
+
 ## Other Commands
 
 - [Save Item/Clipboard To a File](https://gist.github.com/hluk/64dae8b25cd21e6141dd)

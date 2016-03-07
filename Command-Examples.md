@@ -307,6 +307,7 @@ Command="
       .replace(/^\\/([a-zA-Z])\\//, '$1:/')
       .replace(/^file:\\/\\//, '')
     
+    hide()
     execute(editor, fileName)"
 Input=text/plain
 InMenu=true

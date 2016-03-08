@@ -315,6 +315,46 @@ Icon=\xf040
 Shortcut=f4
 ```
 
+### Show Window Title
+
+Shows source application window title for new items in tag ("Tags" plugin must be enabled in "Items" config tab).
+
+Requires CopyQ version greater than 2.6.1.
+
+```ini
+[Command]
+Automatic=true
+Command="
+    copyq:
+    var window = str(data('application/x-copyq-owner-window-title'))
+    var tagsMime = 'application/x-copyq-tags'
+    var tags = str(data(tagsMime)) + ', ' + window
+    setData(tagsMime, tags)"
+Icon=\xf009
+Name=Store Window Title
+```
+
+### Show Copy Time
+
+Shows copy time of new items in tag ("Tags" plugin must be enabled in "Items" config tab).
+
+Requires CopyQ version greater than 2.6.1.
+
+```ini
+[Command]
+Automatic=true
+Command="
+    copyq:
+    var time = dateString('yyyy-MM-dd hh:mm:ss')
+    setData('application/x-copyq-user-copy-time', time)
+    
+    var tagsMime = 'application/x-copyq-tags'
+    var tags = str(data(tagsMime)) + ', ' + time
+    setData(tagsMime, tags)"
+Icon=\xf017
+Name=Store Copy Time
+```
+
 ## Other Commands
 
 - [Save Item/Clipboard To a File](https://gist.github.com/hluk/64dae8b25cd21e6141dd)

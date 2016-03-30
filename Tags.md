@@ -35,6 +35,8 @@ Column in the table are following.
 
 Tagging items can be accessed from context menu if appropriate commands are added in Command dialog (generated commands are available in the list under "Add" button).
 
+[[images/tags-add-command.png]]
+
 Alternatively, tags are added to an item by setting "application/x-copyq-tags" format. It can contain multiple tags separated by comma. The tag text itself can be written as simple HTML.
 
 Example:

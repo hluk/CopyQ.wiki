@@ -4,6 +4,8 @@ CopyQ is advanced *clipboard manager* with searchable and editable history with 
 
 [[Advanced Usage]] has more information about tabs, sessions and data types.
 
+[[Tags]] using tags to mark items with text or icons.
+
 [[Writing Commands and Adding Functionality]] provides guidelines for automating some tasks and extending the application.
 
 [[Scripting]] describes how to use scripting interface of the application.

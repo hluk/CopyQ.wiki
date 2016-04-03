@@ -315,6 +315,37 @@ Icon=\xf040
 Shortcut=f4
 ```
 
+### Change Monitoring State Permanently
+
+Disables clipboard monitoring permanently, i.e. the state is restored when clipboard changes even after application is restarted.
+
+Should be the first automatic command in the list of commands so other commands are not invoked.
+
+```ini
+[Command]
+Automatic=true
+Command="
+    copyq:
+    var option = 'disable_monitoring'
+    var disabled = str(settings(option)) === 'true'
+    
+    if (str(data('application/x-copyq-shortcut'))) {
+      disabled = !disabled
+      settings(option, disabled)
+      popup('', disabled ? 'Monitoring disabled' : 'Monitoring enabled')
+    }
+    
+    if (disabled) {
+      disable()
+      ignore()
+    } else {
+      enable()
+    }"
+GlobalShortcut=meta+alt+x
+Icon=\xf05e
+Name=Toggle Monitoring
+```
+
 ### Show Window Title
 
 Shows source application window title for new items in tag ("Tags" plugin must be enabled in "Items" config tab).

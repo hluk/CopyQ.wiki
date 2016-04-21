@@ -2,15 +2,16 @@
 
 * [How to preserve the order of copied items on copy or pasting multiple items?](#1)
 * [How does pasting single/multiple items internally work?](#2)
-* [How to open the menu or contextmenu with only the keyboard?](#3)
+* [How to open the menu or context menu with only the keyboard?](#3)
 * [Is it possible to hide menu bar to have even cleaner main window?](#4)
 * [How to enable logging?](#5)
-* [How to export/import commands?](#6)
+* [How to back up commands?](#6)
 * [Where are the notifications?](#7)
 * [How to reuse file paths copied from a file manager?](#8)
 * [How to paste as plain text?](#9)
 * [Where to find saved items and configuration?](#10)
 * [Why are items and configuration not saved?](#11)
+* [How to load shared commands and share them?](#12)
 
 # Questions and answers
 
@@ -27,9 +28,9 @@ If you select more items and press `Return`, just the concatenated text of selec
 
 See [#165](https://github.com/hluk/CopyQ/issues/165#issuecomment-34957089)
 
-### <a name="3">How to open the menu or contextmenu with only the keyboard?</a>
+### <a name="3">How to open the menu or context menu with only the keyboard?</a>
 1. use `Alt+I` to open the item menu
-1. use the `Menu` key on your keyboard to open the contextmenu of an item
+1. use the `Menu` key on your keyboard to open the context menu of an item
 
 ### <a name="4">Is it possible to hide menu bar to have even cleaner main window?</a>
 Menu bar can be hidden by modifying style sheet of current theme.
@@ -49,7 +50,7 @@ menu_bar_css="
 * Before CopyQ 2.1.0: ~~If want to see console logs you have to redirect stdout and stderr with appending `1> logfile 2>&1`
 e.g. `copyq.exe 1> server.log 2>&1`~~
 
-### <a name="6">How to export/import commands?</a>
+### <a name="6">How to back up commands?</a>
 * From CopyQ 2.1.0 there are two buttons under the `Commands` tab in the preferences. `Save Selected Commands...` and `Load Commands`. Additionally you can copy and paste commands from the `Commands` tab in the preferences.
 
 See [#125](https://github.com/hluk/CopyQ/issues/125#issuecomment-33514437) and [#157](https://github.com/hluk/CopyQ/issues/157#issuecomment-39028552)
@@ -76,3 +77,25 @@ You can find configuration and save items in:
 
 ### <a name="11">Why are items and configuration not saved?</a>
 Check access rights to configuration directory and files.
+
+### <a name="12">How to load shared commands and share them?</a>
+You can stumble upon code that looks like this.
+
+```ini
+[Command]
+Name=Show/hide main window
+Command=copyq: toggle()
+Icon=\xf022
+GlobalShortcut=ctrl+shift+1
+```
+
+This code represents a command that can used in CopyQ (specifically it opens main window on <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>). To use the command in CopyQ:
+
+1. copy the code above,
+2. open Command dialog <kbd>F6</kbd> in CopyQ,
+3. click "Paste Commands" button at the bottom of the dialog,
+4. click OK button.
+
+(Now you should be able to open main window with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>.)
+
+To share your commands, you can select the commands from command list in Command dialog and press "Copy Selected" button (or just hit <kbd>Ctrl</kbd>+<kbd>C</kbd>).

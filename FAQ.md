@@ -1,5 +1,3 @@
-# TOC
-
 * [How to preserve the order of copied items on copy or pasting multiple items?](#1)
 * [How does pasting single/multiple items internally work?](#2)
 * [How to open the menu or context menu with only the keyboard?](#3)
@@ -12,8 +10,9 @@
 * [Where to find saved items and configuration?](#10)
 * [Why are items and configuration not saved?](#11)
 * [How to load shared commands and share them?](#12)
+* [How to open application window or tray menu using shortcut?](#13)
 
-# Questions and answers
+# Questions and Answers
 
 ### <a name="1">How to preserve the order of copied items on copy or pasting multiple items?</a>
 1. reverse order of selected items with `Ctrl+Shift+R` and copy them or
@@ -99,3 +98,15 @@ This code represents a command that can used in CopyQ (specifically it opens mai
 (Now you should be able to open main window with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>.)
 
 To share your commands, you can select the commands from command list in Command dialog and press "Copy Selected" button (or just hit <kbd>Ctrl</kbd>+<kbd>C</kbd>).
+
+### <a name="13">How to open application window or tray menu using shortcut?</a>
+
+Add new command to open window or menu with global shortcut:
+
+1. open Command dialog <kbd>F6</kbd> in CopyQ,
+2. click "Add" button in the dialog,
+3. select "Show/hide main window" or "Show the tray menu" from the list and click "OK" button,
+4. click the button next to "Global Shortcut" label and set the shortcut,
+5. click "OK" button to save the changes.
+
+For more information about commands see [[Writing Commands and Adding Functionality]].

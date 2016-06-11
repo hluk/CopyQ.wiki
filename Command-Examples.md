@@ -386,6 +386,31 @@ Icon=\xf017
 Name=Store Copy Time
 ```
 
+### Mark Selected Items
+
+Toggles highlighting of selected items.
+
+Requires CopyQ version greater than 2.7.1.
+
+```ini
+[Command]
+Command="
+    copyq:
+    var color = 'rgba(255, 255, 0, 0.5)'
+    var mime = 'application/x-copyq-color'
+    
+    var firstSelectedItem = selectedItems()[0]
+    var currentColor = str(read(mime, firstSelectedItem))
+    if (currentColor != color)
+      setData(mime, color)
+    else
+      setData(mime, '')"
+Icon=\xf1fc
+InMenu=true
+Name=Mark/Unmark Items
+Shortcut=ctrl+m
+```
+
 ## Other Commands
 
 - [Save Item/Clipboard To a File](https://gist.github.com/hluk/64dae8b25cd21e6141dd)

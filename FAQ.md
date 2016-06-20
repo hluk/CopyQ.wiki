@@ -35,8 +35,9 @@ See [#165](https://github.com/hluk/CopyQ/issues/165#issuecomment-34957089)
 Menu bar can be hidden by modifying style sheet of current theme.
   1. Open Preferences dialog (Ctrl+P),
   2. go to Appearance,
-  3. click "Edit Theme" button,
-  4. find `menu_bar_css` option and add `height: 0` so it will be something like:
+  3. enable checkbox "Set colors for tabs, tool bar and menus",
+  4. click "Edit Theme" button,
+  5. find `menu_bar_css` option and add `height: 0` so it will be something like:
 ```
 menu_bar_css="
     ;height: 0

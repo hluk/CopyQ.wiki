@@ -15,6 +15,22 @@ Icon=\xf066
 Shortcut=Space
 ```
 
+### Paste Current Date and Time
+
+Copies current date/time text to clipboard and pastes to current window on global shortcut <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>.
+
+```ini
+[Command]
+Command="
+    copyq:
+    var time = dateString('yyyy-MM-dd hh:mm:ss')
+    copy('Current date/time is ' + time)
+    paste()"
+GlobalShortcut=meta+alt+t
+Icon=\xf017
+Name=Paste Current Time
+```
+
 ### Linkify
 
 Creates interactive link from plain text.

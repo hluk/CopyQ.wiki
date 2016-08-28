@@ -19,11 +19,9 @@ Option "Tab Tree" enables user to organize tabs into groups. Tabs with names "Jo
 
 ## Storing Clipboard
 
-If "Store Clipboard" option is enabled, every time user copies something to clipboard a new item is created in the first tab. The item will contain only text and data that are needed by plugins (e.g. plugin "Images" requires `image/svg`, `image/png` or similar).
+If "Store Clipboard" option is enabled (under "General" tab in config dialog) and "Tab for storing clipboard" is set (under "History" tab in config dialog), every time user copies something to clipboard a new item will be created in that particular tab. The item will contain only text and data that are needed by plugins (e.g. plugin "Images" requires `image/svg`, `image/png` or similar).
 
-Any additional data to store can be specified using configuration for "Data" plugin (under "Items" configuration tab).
-
-If any tab is moved in tab bar to the front (in tab tree to the top) it will be used for storing clipboard instead of the former first tab.
+Any additional data to store can be specified using configuration for "Data" plugin (under "Items" tab in config dialog).
 
 ## Organizing Items
 

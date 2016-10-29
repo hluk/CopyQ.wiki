@@ -11,6 +11,7 @@
 * [Why are items and configuration not saved?](#11)
 * [How to load shared commands and share them?](#12)
 * [How to open application window or tray menu using shortcut?](#13)
+* [How to omit storing text copied from specific windows like a password manager?](#14)
 
 # Questions and Answers
 
@@ -111,3 +112,13 @@ Add new command to open window or menu with global shortcut:
 5. click "OK" button to save the changes.
 
 For more information about commands see [[Writing Commands and Adding Functionality]].
+
+### <a name="14">How to omit storing text copied from specific windows like a password manager?</a>
+
+Add and modify automatic command to ignore text copied from the window:
+
+1. open Command dialog <kbd>F6</kbd> in CopyQ,
+2. click "Add" button in the dialog,
+3. select "Ignore *Password* window" from the list and click "OK" button,
+4. change Window text box to match the title (or part of it) of the window to ignore (e.g. `KeePass`),
+5. click "OK" button to save the changes.

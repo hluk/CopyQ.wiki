@@ -122,3 +122,5 @@ Add and modify automatic command to ignore text copied from the window:
 3. select "Ignore *Password* window" from the list and click "OK" button,
 4. change Window text box to match the title (or part of it) of the window to ignore (e.g. `KeePass`),
 5. click "OK" button to save the changes.
+
+**Note:** This new command should be at top of the command list because automatic commands are executed in order they appear in the list and we don't want to process sensitive data in any way.

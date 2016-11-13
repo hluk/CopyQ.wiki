@@ -43,8 +43,7 @@ Automatic=true
 Command="
     copyq:
     var html = str(input())
-    var re = new RegExp('color\\s*:', 'g')
-    html = html.replace(re, 'xxx:')
+    html = html.replace(/color\\s*:/g, 'xxx:')
     setData('text/html', html)"
 Icon=\xf042
 InMenu=true

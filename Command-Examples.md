@@ -35,13 +35,16 @@ Name=Paste Current Time
 
 Removes background and text colors from rich text (e.g. text copied from web pages).
 
+Command can be both automatically applied on text copied to clipboard and invoked from menu (or using custom shortcut).
+
 ```ini
 [Command]
+Automatic=true
 Command="
     copyq:
     var html = str(input())
     var re = new RegExp('color\\s*:', 'g')
-    html.replace(re, 'xxx:')
+    html = html.replace(re, 'xxx:')
     setData('text/html', html)"
 Icon=\xf042
 InMenu=true

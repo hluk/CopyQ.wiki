@@ -31,6 +31,24 @@ Icon=\xf017
 Name=Paste Current Time
 ```
 
+### Remove Background and Text Colors
+
+Removes background and text colors from rich text (e.g. text copied from web pages).
+
+```ini
+[Command]
+Command="
+    copyq:
+    var html = str(input())
+    var re = new RegExp('color\\s*:', 'g')
+    html.replace(re, 'xxx:')
+    setData('text/html', html)"
+Icon=\xf042
+InMenu=true
+Input=text/html
+Name=Remove Background and Text Colors
+```
+
 ### Linkify
 
 Creates interactive link from plain text.

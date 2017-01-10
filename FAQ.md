@@ -70,9 +70,11 @@ You have to add new data formats (MIME) to format list in "Data" item under "Ite
 * You can also disallow rich text storing (so Shift+Enter pastes plain text out-of-the-box) -- go to preferences, "Items" tab and uncheck "Web" checkbox under "Text" uncheck "HTML" checkbox. See [#308](https://github.com/hluk/CopyQ/issues/308#issuecomment-69925390)
 
 ### <a name="10">Where to find saved items and configuration?</a>
-You can find configuration and save items in:
+You can find configuration and saved items in:
 - Windows folder `%APPDATA%\copyq` for installed version of the app or `config` folder in unzipped portable version,
 - Linux directory `~/.config/copyq`.
+
+Run `copyq info config` to get absolute path to the configuration file (parent directory contains saved items).
 
 **NOTE:** Main configuration for installed version of the app on Windows is stored in registry.
 

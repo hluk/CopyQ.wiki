@@ -31,6 +31,34 @@ Icon=\xf017
 Name=Paste Current Time
 ```
 
+### Play Sound when Copying to Clipboard
+
+Following command will play an audio file whenever something is copied clipboard.
+
+On Windows:
+
+```ini
+[Command]
+Name=Play Sound on Copy
+Command="
+     powershell:
+     (New-Object Media.SoundPlayer \"C:\\Users\\copy.wav\").PlaySync()"
+Automatic=true
+Icon=\xf028
+```
+
+On Linux (requires VLC multimedia player):
+
+```ini
+[Command]
+Name=Play Sound on Copy
+Command="
+     bash:
+     cvlc --play-and-exit ~/audio/example.mp3"
+Automatic=true
+Icon=\xf028
+```
+
 ### Ignore Images when Text is Available
 
 This is useful for ignoring cells copied as images from Microsoft Excel and LibreOffice Calc.

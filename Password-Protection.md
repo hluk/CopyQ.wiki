@@ -4,7 +4,7 @@ This page describes how to encrypt and protect selected tabs and single items wi
 
 To enable this feature you need to have "Encryption" item plugin.
 
-[[encryption-install.png]]
+[[images/encryption-install.png]]
 
 The plugin configuration (under "Items" configuration tab in Configruation dialog)
 may prompt you to install [GnuPG](http://www.gnupg.org/):
@@ -19,16 +19,16 @@ To be able to encrypt tabs and items you first need to generate private and publ
 
 Click on the "Generate Ney Keys..." button and wait.
 
-[[encryption-generate-keys.png]]
+[[images/encryption-generate-keys.png]]
 
 If didn't set a password in previous step click "Change Password..." button and set it.
 
-[[encryption-password.png]]
+[[images/encryption-password.png]]
 
 Last step in configuration is to set tabs to encrypt.
 You can skip this step if you only need to encrypt single item in each tab (see next section).
 
-[[encryption-tabs.png]]
+[[images/encryption-tabs.png]]
 
 Click "OK" button to confirm Configuration dialog.
 
@@ -38,13 +38,13 @@ Now you can create the tabs you want to encrypt (<kbd>Ctrl</kbd>+<kbd>T</kbd> to
 
 The tab name should be same as one of the tabs entered in plugin configuration in previous step.
 
-[[encryption-tab.png]]
+[[images/encryption-tab.png]]
 
 You'll be prompt to enter password in future (you only need to enter it once in a while).
 
 If you enter wrong password or cancel the password prompt you can later click on "Reload" button in tab to enter password again.
 
-[[encryption-reload.png]]
+[[images/encryption-reload.png]]
 
 ## Protect Single Items
 

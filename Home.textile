@@ -16,6 +16,8 @@ CopyQ is advanced *clipboard manager* with searchable and editable history with 
 
 [[FAQ]] frequently asked questions
 
+[[Text Encoding]]
+
 h3. Development
 
 [[How to build CopyQ on Windows]]
@@ -24,4 +26,4 @@ h3. Development
 
 [[Customize and build the Windows installer]]
 
-[[Text Encoding]]
+[[Development]]

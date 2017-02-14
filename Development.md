@@ -1,0 +1,144 @@
+This page describes CopyQ source code and processes for developers.
+
+## Applications, Frameworks and Libraries
+
+The application is written in C++ (C++11 standard as of version 2.8.4) and uses Qt framework.
+
+Source code can be build either with CMake (preferred) or QMake.
+
+Most icons in the application are taken from theme by default (which currently works only on Linux)
+with fallback to built-in icons provided by [FontAwesome](http://fontawesome.io/).
+
+Application logo was created in [Blender](https://www.blender.org/)
+(scene source is [here](https://github.com/hluk/CopyQ/blob/master/src/images/logo.blend)).
+
+The logo is used for bigger application icon.
+Smaller icons were created in [Inkscape](https://inkscape.org/)
+(icon source is [here](https://github.com/hluk/CopyQ/blob/master/src/images/icon.svg)).
+
+## Application Processes
+
+The main GUI application can be executed by running `copyq` binary without attributes
+(session name can be optionally specified on command line).
+
+It creates local server allowing communication with clipboard monitor process and other client processes.
+
+Clipboard monitor is separate process because fetching or providing clipboard can block the application.
+
+Passing arguments for `copyq` usually starts a client process which starts a script on main application.
+
+## Scripting
+
+Scripting language is [Qt Script](https://doc.qt.io/qt-5/qtscript-index.html) (mostly same syntax and functions as JavaScript).
+
+A script can be started by passing arguments to `copyq`.
+This tells the server (main GUI application) to run script.
+
+After script finishes, the server sends back output of last command and exit code (non-zero if script crashes).
+
+```bash
+copyq eval 'read(0,1,2)' # prints first three items in list
+copyq eval 'fail()' # exit code will be non-zero
+```
+
+While script is running, it can send print requests to client.
+
+```bash
+copyq eval 'print("Hello, "); print("World!\n")'
+```
+
+Scripts can ask for stdin from client.
+
+```bash
+copyq eval 'var client_stdin = input()'
+```
+
+The script run in current directory of client process.
+
+```bash
+copyq eval 'Dir().absolutePath()'
+copyq eval 'execute("ls", "-l").stdout'
+```
+
+Single function call where all arguments are numbers or strings can be executed
+by passing function name and function arguments on command line.
+Following commands are equal.
+
+```bash
+copyq eval 'copy("Hello, World!")'
+copyq copy "Hello, World!"
+```
+
+Getting application version or help mustn't require the server to be running.
+
+```bash
+copyq help
+copyq version
+```
+
+Scripts run in separate thread and communicate with main thread by calling methods on an object of `ScriptableProxy` class.
+If called from non-main thread, these methods invoke a slot on an `QObject` in main thread and pass it a function object which simply calls the method again.
+
+```c++
+bool ScriptableProxy::loadTab(const QString &tabName)
+{
+    // This section is wrapped in an macro so to remove duplicate code.
+    if (!m_inMainThread) {
+        // Callable object just wraps the lambda so it's possible to send it to a slot.
+        auto callable = createCallable([&]{ return loadTab(tabName); });
+
+        m_inMainThread = true;
+        QMetaObject::invokeMethod(m_wnd, "invoke", Qt::BlockingQueuedConnection, Q_ARG(Callable*, &callable));
+        m_inMainThread = false;
+
+        return callable.result();
+    }
+
+    // Now it's possible to call method on an object in main thread.
+    return m_wnd->loadTab(tabName);
+}
+```
+
+## Continuous Integration (CI)
+
+The application binaries and packages are built and tested on multiple CI servers.
+
+- [Travis CI](https://travis-ci.org/hluk/CopyQ)
+  - Builds packages for OS X.
+  - Builds and runs tests for Linux binaries with Qt 4.
+
+- [GitLab CI](https://gitlab.com/CopyQ/CopyQ/builds)
+  - Builds and runs tests for Ubuntu 16.04 binaries with Qt 5.
+  - Screenshots are taken while GUI tests are running. These are available if a test fails.
+
+- [AppVeyor](https://ci.appveyor.com/project/hluk/copyq)
+  - Builds installers and portable packages for Windows with Qt 5.
+  - Provides downloads for recent commits.
+  - Release build are based on gcc-compiled binaries (Visual Studio builds are also available).
+
+- [OBS Linux Packages](https://build.opensuse.org/project/show/home:lukho:copyq)
+  - Builds release packages for various Linux distributions.
+
+- [Beta OBS Linux Packages](https://build.opensuse.org/project/show/home:lukho:copyq-beta)
+  - Builds beta and unstable packages for various Linux distributions.
+
+- [Coveralls](https://coveralls.io/github/hluk/CopyQ)
+  - Contains coverage report from tests run with Travis CI.
+
+## Translations
+
+Translations can be done either via [Weblate](https://hosted.weblate.org/projects/copyq/) (preferred)
+or by using Qt utilities.
+
+All GUI strings should be translatable.
+This is indicated in code with `tr("Some GUI text", "Hints for translators")`.
+
+### Adding New Language
+
+To add new language for the application follow these steps.
+
+1. Edit `copyq.pro` and add file name for new language (`translations/copyq_<LANGUAGE>.ts`) to `TRANSLATIONS` variable.
+2. Create new language file with `lupdate copyq.pro`.
+3. Add new language file to Git repository.
+4. Translate with Weblate service or locally with `linguist translations/copyq_<LANGUAGE>.ts`.
+

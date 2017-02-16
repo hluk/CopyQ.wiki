@@ -1,10 +1,21 @@
 This page describes CopyQ source code and processes for developers.
 
-## Applications, Frameworks and Libraries
+# Applications, Frameworks and Libraries
 
 The application is written in C++ (C++11 standard as of version 2.8.4) and uses Qt framework.
 
 Source code can be build either with CMake (preferred) or QMake.
+
+```bash
+mkdir build
+cd build
+cmake \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DCMAKE_INSTALL_PREFIX=/usr/local \
+    -DWITH_QT5=ON \
+    -DWITH_TESTS=ON \
+    ..
+```
 
 Most icons in the application are taken from theme by default (which currently works only on Linux)
 with fallback to built-in icons provided by [FontAwesome](http://fontawesome.io/).
@@ -16,25 +27,49 @@ The logo is used for bigger application icon.
 Smaller icons were created in [Inkscape](https://inkscape.org/)
 (icon source is [here](https://github.com/hluk/CopyQ/blob/master/src/images/icon.svg)).
 
-## Application Processes
+# Application Processes
 
-The main GUI application can be executed by running `copyq` binary without attributes
+There are these system processes:
+
+- main GUI application,
+- clipboard monitor (started from main application),
+- multiple clients (run scripts in main application).
+
+## Main GUI Application
+
+The main GUI application (or server) can be executed by running `copyq` binary without attributes
 (session name can be optionally specified on command line).
 
 It creates local server allowing communication with clipboard monitor process and other client processes.
 
-Clipboard monitor is separate process because fetching or providing clipboard can block the application.
+Each user can run multiple main application processes each with unique session name (default name is empty).
 
-Passing arguments for `copyq` usually starts a client process which starts a script on main application.
+## Clipboard monitor
 
-## Scripting
+Clipboard monitoring happens in separate process because otherwise it would block GUI
+(in Qt clipboard needs to be accessed in main GUI thread).
+The process is allowed to crash or loop indefinitely due to bugs on some platforms.
 
-Scripting language is [Qt Script](https://doc.qt.io/qt-5/qtscript-index.html) (mostly same syntax and functions as JavaScript).
+Setting and retrieving clipboard can still happen in GUI thread
+(copying and pasting in various GUI widgets)
+but it's preferred to send and receive clipboard data using monitor process.
+
+The monitor process is launched as soon as GUI application starts
+and is restarted whenever it doesn't respond to keep-alive requests.
+
+## Clients and Scripting
+
+Scripting language is [Qt Script](https://doc.qt.io/qt-5/qtscript-index.html)
+(mostly same syntax and functions as JavaScript).
+
+API is described in
+[src/scriptable/README.md](https://github.com/hluk/CopyQ/blob/master/src/scriptable/README.md).
 
 A script can be started by passing arguments to `copyq`.
-This tells the server (main GUI application) to run script.
+This tells the server (main GUI application) to run the script.
 
-After script finishes, the server sends back output of last command and exit code (non-zero if script crashes).
+After script finishes, the server sends back output of last command and exit code
+(non-zero if script crashes).
 
 ```bash
 copyq eval 'read(0,1,2)' # prints first three items in list
@@ -99,7 +134,7 @@ bool ScriptableProxy::loadTab(const QString &tabName)
 }
 ```
 
-## Continuous Integration (CI)
+# Continuous Integration (CI)
 
 The application binaries and packages are built and tested on multiple CI servers.
 
@@ -125,7 +160,7 @@ The application binaries and packages are built and tested on multiple CI server
 - [Coveralls](https://coveralls.io/github/hluk/CopyQ)
   - Contains coverage report from tests run with Travis CI.
 
-## Translations
+# Translations
 
 Translations can be done either via [Weblate](https://hosted.weblate.org/projects/copyq/) (preferred)
 or by using Qt utilities.
@@ -133,7 +168,7 @@ or by using Qt utilities.
 All GUI strings should be translatable.
 This is indicated in code with `tr("Some GUI text", "Hints for translators")`.
 
-### Adding New Language
+## Adding New Language
 
 To add new language for the application follow these steps.
 
@@ -141,4 +176,3 @@ To add new language for the application follow these steps.
 2. Create new language file with `lupdate copyq.pro`.
 3. Add new language file to Git repository.
 4. Translate with Weblate service or locally with `linguist translations/copyq_<LANGUAGE>.ts`.
-

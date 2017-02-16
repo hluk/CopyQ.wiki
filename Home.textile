@@ -20,10 +20,10 @@ CopyQ is advanced *clipboard manager* with searchable and editable history with 
 
 h3. Development
 
+[[Development]]
+
 [[How to build CopyQ on Windows]]
 
 [[Running Tests]]
 
 [[Customize and build the Windows installer]]
-
-[[Development]]

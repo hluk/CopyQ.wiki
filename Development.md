@@ -44,7 +44,7 @@ It creates local server allowing communication with clipboard monitor process an
 
 Each user can run multiple main application processes each with unique session name (default name is empty).
 
-## Clipboard monitor
+## Clipboard Monitor
 
 Clipboard monitoring happens in separate process because otherwise it would block GUI
 (in Qt clipboard needs to be accessed in main GUI thread).
@@ -133,6 +133,27 @@ bool ScriptableProxy::loadTab(const QString &tabName)
     return m_wnd->loadTab(tabName);
 }
 ```
+
+# Platform-dependent Code
+
+Code for various platform is stored in [src/platform](https://github.com/hluk/CopyQ/tree/master/src/platform).
+
+This leverages amount of `#if`s and similar preprocessor directives in common code.
+
+Each supported platform implements [PlatformNativeInterface](https://github.com/hluk/CopyQ/blob/master/src/platform/platformnativeinterface.h)
+and `createPlatformNativeInterface()`.
+
+The implementations can contain:
+
+- creating Qt application objects,
+- clipboard handling (for clipboard monitor),
+- focusing window and getting window titles,
+- getting system paths,
+- setting "autostart" option,
+- handling global shortcuts (**note:** this part is in [qxt/](https://github.com/hluk/CopyQ/tree/master/qxt)).
+
+For unsupported platforms there is [simple implementation](https://github.com/hluk/CopyQ/tree/master/src/platform/dummy)
+to get started.
 
 # Continuous Integration (CI)
 

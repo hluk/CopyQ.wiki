@@ -59,6 +59,26 @@ Automatic=true
 Icon=\xf028
 ```
 
+### Edit and Paste
+
+Following command allows to edit current clipboard text before pasting it.
+If the editing is canceled the text won't be pasted.
+
+```ini
+[Command]
+Command="
+    copyq:
+    var text = dialog('paste', str(clipboard()))
+    if (text) {
+      copy(text)
+      copySelection(text)
+      paste()
+    }"
+GlobalShortcut=ctrl+shift+v
+Icon=\xf0ea
+Name=Edit and Paste
+```
+
 ### Ignore Images when Text is Available
 
 This is useful for ignoring cells copied as images from Microsoft Excel and LibreOffice Calc.

@@ -122,6 +122,7 @@ Add and modify automatic command to ignore text copied from the window:
 1. open Command dialog <kbd>F6</kbd> in CopyQ,
 2. click "Add" button in the dialog,
 3. select "Ignore *Password* window" from the list and click "OK" button,
+4. select "Show Advanced"
 4. change Window text box to match the title (or part of it) of the window to ignore (e.g. `KeePass`),
 5. click "OK" button to save the changes.
 

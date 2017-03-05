@@ -14,6 +14,8 @@ CopyQ is advanced *clipboard manager* with searchable and editable history with 
 
 [[Password Protection]] introduces password protected and encrypted tabs and items.
 
+[[Backup]] explains how to back up tabs, configuration and commands.
+
 [[FAQ]] frequently asked questions
 
 [[Text Encoding]]

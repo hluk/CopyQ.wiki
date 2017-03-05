@@ -14,6 +14,8 @@ copyq info config
 - Portable version for Windows: `config` sub-folder in unzipped application directory
 - Linux: `~/.config/copyq`
 
+To restore the backup, close the application and replace the configuration directory.
+
 # Export and Import
 
 In CopyQ 3.0.0 you can easily export selected tabs and optionally configuration and commands within the application.

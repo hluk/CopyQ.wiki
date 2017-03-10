@@ -493,8 +493,6 @@ Name=Store Copy Time
 
 Toggles highlighting of selected items.
 
-Requires CopyQ version greater than 2.7.1.
-
 ```ini
 [Command]
 Command="
@@ -507,7 +505,7 @@ Command="
     if (currentColor != color)
       setData(mime, color)
     else
-      setData(mime, '')"
+      removeData(mime)"
 Icon=\xf1fc
 InMenu=true
 Name=Mark/Unmark Items

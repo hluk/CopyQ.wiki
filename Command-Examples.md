@@ -368,8 +368,6 @@ GlobalShortcut=Meta+Alt+R
 
 Copy item in row depending on which shortcut was pressed. E.g. <kbd>Ctrl</kbd>+<kbd>2</kbd> for item in row "2".
 
-Requires CopyQ version greater than 2.5.0.
-
 ```ini
 [Command]
 Name=Copy Nth Item
@@ -453,8 +451,6 @@ Name=Toggle Monitoring
 
 Shows source application window title for new items in tag ("Tags" plugin must be enabled in "Items" config tab).
 
-Requires CopyQ version greater than 2.6.1.
-
 ```ini
 [Command]
 Automatic=true
@@ -471,8 +467,6 @@ Name=Store Window Title
 ### Show Copy Time
 
 Shows copy time of new items in tag ("Tags" plugin must be enabled in "Items" config tab).
-
-Requires CopyQ version greater than 2.6.1.
 
 ```ini
 [Command]

@@ -12,6 +12,7 @@
 * [How to load shared commands and share them?](#12)
 * [How to open application window or tray menu using shortcut?](#13)
 * [How to omit storing text copied from specific windows like a password manager?](#14)
+* [How to paste double-clicked item from application window?](#15)
 
 # Questions and Answers
 
@@ -34,7 +35,7 @@ See [#165](https://github.com/hluk/CopyQ/issues/165#issuecomment-34957089)
 
 ### <a name="4">Is it possible to hide menu bar to have even cleaner main window?</a>
 Menu bar can be hidden by modifying style sheet of current theme.
-  1. Open Preferences dialog (Ctrl+P),
+  1. Open Preferences dialog (<kbd>Ctrl</kbd>+<kbd>P</kbd>),
   2. go to Appearance,
   3. enable checkbox "Set colors for tabs, tool bar and menus",
   4. click "Edit Theme" button,
@@ -127,3 +128,11 @@ Add and modify automatic command to ignore text copied from the window:
 5. click "OK" button to save the changes.
 
 **Note:** This new command should be at top of the command list because automatic commands are executed in order they appear in the list and we don't want to process sensitive data in any way.
+
+### <a name="15">How to paste double-clicked item from application window?</a>
+
+1. Open Preferences (<kbd>Ctrl</kbd>+<kbd>P</kbd>),
+2. go to History tab,
+3. enable "Paste to current window" option.
+
+Next time you open main window and activate an item it should be pasted.

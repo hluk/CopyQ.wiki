@@ -506,6 +506,31 @@ Name=Mark/Unmark Items
 Shortcut=ctrl+m
 ```
 
+### Change Upper/Lower Case of Selected Text
+
+```ini
+[Command]
+Command="
+    copyq:
+    if (!copy())
+      abort()
+    
+    var text = str(clipboard())
+    
+    var newText = text.toUpperCase()
+    if (text == newText)
+      newText = text.toLowerCase()
+    
+    if (text == newText)
+      abort();
+    
+    copy(newText)
+    paste()"
+GlobalShortcut=meta+ctrl+u
+Icon=\xf034
+Name=Toggle Upper/Lower Case
+```
+
 ## Other Commands
 
 - [Save Item/Clipboard To a File](https://gist.github.com/hluk/64dae8b25cd21e6141dd)

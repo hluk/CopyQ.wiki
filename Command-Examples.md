@@ -239,7 +239,7 @@ Command="
     if (items.length > 1) {
         text = ''
         for (i in items)
-            text += read(i);
+            text += read(items[i]);
         copy(text)
     } else {
         select(items[0])

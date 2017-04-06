@@ -188,6 +188,17 @@ The implementations can contain:
 For unsupported platforms there is [simple implementation](https://github.com/hluk/CopyQ/tree/master/src/platform/dummy)
 to get started.
 
+# Plugins
+
+Plugins are built as dynamic libraries which are loaded from runtime plugin directory (platform-dependent) after application start.
+
+Code is stored in [plugins](https://github.com/hluk/CopyQ/tree/master/plugins).
+
+Plugins implement interfaces from [src/item/itemwidget.h](https://github.com/hluk/CopyQ/tree/master/src/item/itemwidget.h).
+
+To create new plugin just duplicate and rewrite an existing plugin.
+You can build the plugin with `make {PLUGIN_NAME}`.
+
 # Continuous Integration (CI)
 
 The application binaries and packages are built and tested on multiple CI servers.

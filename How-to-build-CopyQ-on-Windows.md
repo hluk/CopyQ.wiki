@@ -1,8 +1,10 @@
-# Notes
-* The official CopyQ is build with Qt 4.8.7 and Visual Studio C++ 2010
-* Qt 5 is not used for official build because on Windows it uses huge [ICU](https://wiki.qt.io/Qt-5-ICU) libraries (which are hopefully going to be removed from Qt soon)
-* Use latest libraries and build tools (versions in this manual are out-of-date)
-* Compiler toolkit must be same for Qt and CopyQ
+# Important Notes
+* The official binaries for Windows are built with Qt 5 and MinGW (Visual Studio builds are also available).
+* The compiler toolkit must be the same that was used to build Qt.
+* This page is out-of-date so try to use latest libraries and build tools.
+* Commits in github repository are automatically built and tested at [AppVeyor](https://ci.appveyor.com/project/hluk/copyq)
+(see latest [scripts](https://github.com/hluk/CopyQ/tree/master/utils/appveyor)
+and [config file](https://github.com/hluk/CopyQ/blob/master/appveyor.yml)).
 
 # Download and install CMake 2.8.12.2
 CMake is used to generate the Makefiles.
@@ -13,7 +15,7 @@ CMake is used to generate the Makefiles.
 You have the choice between Qt 4.8.5 + MinGW 4.4, Qt 4.8.5 + Visual Studio C++ 2010 Express, Qt 5.2.1 + MinGW 4.8 or Qt 5.2.1 + Visual Studio C++ 2010 Express
 ## Qt 4.8.5
 ### with MinGW 4.4
-* Download and install [Qt libraries 4.8.5 for Windows (minGW 4.4, 317 MB)](http://download.qt-project.org/official_releases/qt/4.8/4.8.5/qt-win-opensource-4.8.5-mingw.exe). 
+* Download and install [Qt libraries 4.8.5 for Windows (minGW 4.4, 317 MB)](http://download.qt-project.org/official_releases/qt/4.8/4.8.5/qt-win-opensource-4.8.5-mingw.exe).
 * After the standard installation append the following line to your `PATH` environment variable:
 `;c:\Qt\4.8.5\bin;c:\Qt\4.8.5\lib;c:\mingw\bin;`
 * Since Qt 4.8.5 does not include the MinGW compiler it is the easiest to download and extract the old MinGW 4.4 version from http://nosymbolfound.blogspot.de/2012/12/since-until-now-qt-under-windows-is.html
@@ -44,7 +46,7 @@ Depending on which Qt version and compiler you want to use you have to generate 
 * Qt 4.8.5 and VC2010: `cmake -G "Visual Studio 10" ..`
 * Qt 5.2.1 and MinGW 4.8: `cmake -DWITH_QT5=TRUE -G "MinGW Makefiles" ..`
 * Qt 5.2.1 and VC2010: `cmake -DWITH_QT5=TRUE -G "Visual Studio 10" ..`
-  
+
 If you want to build with tests (https://github.com/hluk/CopyQ/wiki/Running-Tests) and debug use the additional `cmake` switches: `-DCMAKE_BUILD_TYPE=Debug -DWITH_TESTS=TRUE`
 For example Qt 5.2.1 and MinGW 4.8: `cmake -DWITH_QT5=TRUE -DCMAKE_BUILD_TYPE=Debug -DWITH_TESTS=TRUE -G "MinGW Makefiles" ..`
 

@@ -1,8 +1,41 @@
 This page describes CopyQ source code and processes for developers.
 
+# Making Changes
+
+Pull requests on [github project page](https://github.com/hluk/CopyQ) are welcome.
+
+Try to keep the code style same as the existing code.
+
+# Tests
+
+You can run automated tests if the application is build either in debug mode, with CMake flag `-DWITH_TESTS=ON` or QMake flag `CONFIG+=tests` (releases are usually build with tests).
+
+Run the tests with following command.
+
+```bash
+copyq tests
+```
+
+While running tests there must be **no keyboard and mouse interaction**.
+Preferably you can execute the tests in separate virtual environment.
+On Linux you can run the tests on virtual X11 server with `xvfb-run`.
+
+```bash
+xvfb-run sh -c 'openbox & sleep 1; copyq tests'
+```
+
+Test invocation examples:
+- Run specific tests: `copyq tests commandHelp commandVersion`
+- Run specific tests for a plugin: `copyq tests 'PLUGINS:pinned' isPinned`
+- Run tests only for specific plugins: `copyq tests 'PLUGINS:pinned|tags'`
+- List tests: `copyq tests -functions`
+- List tests for a plugin: `copyq tests PLUGINS:tags -functions`
+- Less verbose tests: `copyq tests -silent`
+- Slower GUI tests: `COPYQ_TESTS_KEYS_WAIT=1000 COPYQ_TESTS_KEY_DELAY=50 copyq tests editItems`
+
 # Applications, Frameworks and Libraries
 
-The application is written in C++ (C++11 standard as of version 2.8.4) and uses Qt framework.
+The application is written in C++11 and uses Qt framework.
 
 Source code can be build either with CMake (preferred) or QMake.
 

@@ -2,13 +2,13 @@ This page describes CopyQ source code and processes for developers.
 
 # Making Changes
 
-Pull requests on [github project page](https://github.com/hluk/CopyQ) are welcome.
+Pull requests are welcome at [github project page](https://github.com/hluk/CopyQ).
 
-Try to keep the code style same as the existing code.
+Try to keep the code style consistent with the existing code.
 
 # Tests
 
-You can run automated tests if the application is build either in debug mode, with CMake flag `-DWITH_TESTS=ON` or QMake flag `CONFIG+=tests` (releases are usually build with tests).
+You can run automated tests if the application is built either in debug mode, with CMake flag `-DWITH_TESTS=ON` or QMake flag `CONFIG+=tests` (releases are usually build with tests).
 
 Run the tests with following command.
 
@@ -169,7 +169,7 @@ bool ScriptableProxy::loadTab(const QString &tabName)
 
 # Platform-dependent Code
 
-Code for various platform is stored in [src/platform](https://github.com/hluk/CopyQ/tree/master/src/platform).
+Code for various platforms is stored in [src/platform](https://github.com/hluk/CopyQ/tree/master/src/platform).
 
 This leverages amount of `#if`s and similar preprocessor directives in common code.
 

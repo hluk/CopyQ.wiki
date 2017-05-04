@@ -2,7 +2,7 @@ This page describes some of the basic functionality of CopyQ clipboard manager.
 
 ## Start the App
 
-Start the CopyQ double-click the program icon or run command `copyq`.
+To start the CopyQ double-click the program icon or run command `copyq`.
 This starts graphical interface which can be accessed from tray.
 Click on the tray icon to show application window (alternatively right-click on tray icon and select "Show/Hide" or run `copyq show` command).
 

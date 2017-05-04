@@ -2,6 +2,8 @@ CopyQ is advanced *clipboard manager* with searchable and editable history with 
 
 [[Basic Usage]] contains basic *usage and examples*.
 
+[[Keyboard]] lists useful default shortcuts and describes how to change them or define new ones.
+
 [[Advanced Usage]] has more information about tabs, sessions and data types.
 
 [[Tags]] using tags to mark items with text or icons.

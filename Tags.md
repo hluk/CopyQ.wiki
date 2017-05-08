@@ -3,7 +3,7 @@ Tags are small icons or short texts in upper right corner of an item used to mar
 [[images/tags.png]]
 
 Tags can be configured in "Items" configuration tab.
-On Windows, "Item Tags" plugins needs to be installed.
+On Windows, "Item Tags" plugin needs to be installed.
 
 [[images/tags-config.png]]
 

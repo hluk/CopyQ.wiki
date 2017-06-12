@@ -542,3 +542,5 @@ Name=Toggle Upper/Lower Case
 - [Dialog for Pasting Snippets from Tab](https://gist.github.com/hluk/af37cd2ca650c92ed0fa)
 - [Search All Tabs](https://gist.github.com/hluk/95889230aeea2388dea5)
 - [Synchronize Clipboard with Other Sessions](https://gist.github.com/hluk/b1f69df944335f41242b)
+- [Clipboard LIFO](https://gist.github.com/hmijail/78b42f9becc52e137323ef024cd2c910)
+- [Clipboard FIFO](https://gist.github.com/hmijail/5676ce439edbd3c1c5a0e46e04c5293a)

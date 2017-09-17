@@ -13,6 +13,7 @@
 * [How to open application window or tray menu using shortcut?](#13)
 * [How to omit storing text copied from specific windows like a password manager?](#14)
 * [How to paste double-clicked item from application window?](#15)
+* [Where do I find the log files?](#16)
 
 # Questions and Answers
 
@@ -136,3 +137,7 @@ Add and modify automatic command to ignore text copied from the window:
 3. enable "Paste to current window" option.
 
 Next time you open main window and activate an item it should be pasted.
+
+### <a name="16">Where do I find the log files?</a>
+
+Press the F12 shortcut or find your log files usually under ~/.local/share/copyq/copyq/copyq.log.

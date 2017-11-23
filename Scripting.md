@@ -40,7 +40,7 @@ Scripting Functions
 -------------------
 As mentioned above, all command line options are also available for scripting e.g.: `show()`, `hide()`, `toggle()`, `copy()`, `paste()`.
 
-Reference for available scripting functions can be found [here](https://github.com/hluk/CopyQ/blob/master/src/scriptable/README.md).
+Reference for available scripting functions can be found [here](https://copyq.readthedocs.io/en/latest/scripting-api.html).
 
 Other supported functions can be found at [ECMAScript Reference](http://doc.qt.io/qt-5/ecmascript.html).
 

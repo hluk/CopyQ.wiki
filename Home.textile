@@ -1,5 +1,9 @@
 CopyQ is advanced *clipboard manager* with searchable and editable history with support for image formats, command line control and more.
 
+*Documentation has been move to [[https://copyq.readthedocs.io/]].*
+
+---
+
 [[Basic Usage]] contains basic *usage and examples*.
 
 [[Keyboard]] lists useful default shortcuts and describes how to change them or define new ones.

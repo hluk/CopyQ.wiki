@@ -1,7 +1,7 @@
 
 CopyQ is advanced *clipboard manager* with searchable and editable history with support for image formats, command line control and more.
 
-# Documentation has moved to [[https://copyq.readthedocs.io/]].
+# Documentation has moved to [[https://copyq.readthedocs.io/]]
 
 ---
 

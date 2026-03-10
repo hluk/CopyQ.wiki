@@ -33,10 +33,10 @@ Name=Paste Current Time
 
 ### Play Sound when Copying to Clipboard
 
-Following command will play an audio file whenever something is copied clipboard.
+The following commands will play an audio file whenever something is copied to the clipboard.
 
-On Windows:
-
+#### Windows
+Plays the user-specified audio file whenever something is copied to the clipboard. By default, this adds to the sound associated to native notifications rather than replacing it, so you may want to use Qt (non-native) notifications to use this.
 ```ini
 [Command]
 Name=Play Sound on Copy
@@ -47,7 +47,8 @@ Automatic=true
 Icon=\xf028
 ```
 
-On Linux (requires VLC multimedia player):
+#### GNU/Linux
+Requires VLC multimedia player:
 
 ```ini
 [Command]
@@ -58,6 +59,8 @@ Command="
 Automatic=true
 Icon=\xf028
 ```
+
+[Alternative using the `mpv` player](https://github.com/hluk/copyq-commands/blob/master/commands/play-sound-when-copying-to-clipboard-linux.ini)
 
 ### Edit and Paste
 
